@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lefkada 2025 — Fede &amp; Leo</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--sun:#FFCC00;--coral:#FF6B6B;--sky:#0ea5e9;--teal:#06D6A0;--deep:#0A3D62;--sand:#FFF8E7;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--card:#fff}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--sand);color:var(--text);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:300;background:rgba(10,61,98,.97);backdrop-filter:blur(12px);border-bottom:2.5px solid var(--teal);display:flex;align-items:center;padding:0 1.5rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.nb{font-family:'Pacifico',cursive;font-size:15px;color:var(--sun);margin-right:1rem;flex-shrink:0;text-decoration:none;padding:10px 0}
+nav a:not(.nb){color:rgba(255,255,255,.7);text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:12px 12px;white-space:nowrap;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+nav a:not(.nb):hover{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ── HERO ── */
+.hero{min-height:92vh;background:linear-gradient(180deg,#1a6fa8 0%,#38BDF8 40%,#7DD3FC 62%,#FED7AA 80%,#FB923C 100%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sun-el{position:absolute;top:8%;right:9%;width:110px;height:110px;background:var(--sun);border-radius:50%;box-shadow:0 0 0 20px rgba(255,204,0,.22),0 0 0 42px rgba(255,204,0,.1);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 20px rgba(255,204,0,.22),0 0 0 42px rgba(255,204,0,.1)}50%{box-shadow:0 0 0 30px rgba(255,204,0,.28),0 0 0 60px rgba(255,204,0,.13)}}
+.cld{position:absolute;background:rgba(255,255,255,.7);border-radius:50px}.cld::before,.cld::after{content:'';position:absolute;background:inherit;border-radius:50%}
+.cl1{width:110px;height:38px;top:13%;left:5%;animation:drift 22s linear infinite}.cl1::before{width:55px;height:55px;top:-28px;left:14px}.cl1::after{width:38px;height:38px;top:-18px;left:50px}
+.cl2{width:80px;height:28px;top:23%;left:28%;animation:drift 32s linear infinite;opacity:.55}.cl2::before{width:40px;height:40px;top:-20px;left:10px}.cl2::after{width:28px;height:28px;top:-14px;left:38px}
+.cl3{width:150px;height:46px;top:8%;left:54%;animation:drift 20s linear infinite 5s;opacity:.45}.cl3::before{width:70px;height:70px;top:-36px;left:18px}.cl3::after{width:52px;height:52px;top:-26px;left:70px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.hero-cnt{position:relative;z-index:5;text-align:center;padding:2rem 1.5rem 18rem;display:flex;flex-direction:column;align-items:center;gap:1.1rem;animation:fadeUp 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+.hbadge{background:var(--coral);color:#fff;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:30px}
+.htitle{font-family:'Pacifico',cursive;font-size:clamp(3rem,9vw,6.5rem);color:#fff;line-height:1.1;text-shadow:0 4px 24px rgba(0,50,90,.35)}
+.amp{color:var(--sun);display:inline-block;animation:sw 6s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-4deg)scale(1)}50%{transform:rotate(4deg)scale(1.08)}}
+.hsub{font-size:clamp(.95rem,2.5vw,1.3rem);font-weight:600;color:rgba(255,255,255,.92);max-width:540px;line-height:1.65;text-shadow:0 2px 12px rgba(0,40,80,.2)}
+.hpills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hpill{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.5);color:#fff;font-size:12px;font-weight:700;padding:7px 15px;border-radius:30px;text-decoration:none;transition:transform .2s,background .2s;display:flex;align-items:center;gap:5px}
+.hpill:hover{background:rgba(255,255,255,.35);transform:translateY(-3px)}
+.cdw{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cdlbl{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.cdrow{display:flex;gap:10px}
+.cdb{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.4);border-radius:14px;padding:12px 15px;text-align:center;min-width:62px}
+.cdn{font-family:'Pacifico',cursive;font-size:1.85rem;color:#fff;display:block;line-height:1}
+.cdu{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.6);display:block;margin-top:3px}
+.palms{position:absolute;bottom:40px;font-size:84px;z-index:4}
+.pl{left:-10px;transform-origin:bottom left;animation:palmS 5s ease-in-out infinite}
+.pr{right:-10px;transform-origin:bottom right;animation:palmS 5s ease-in-out infinite 2.5s}
+@keyframes palmS{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.boatw{position:absolute;bottom:128px;left:-120px;animation:sail 28s linear infinite;z-index:5}
+@keyframes sail{from{transform:translateX(-150px)}to{transform:translateX(110vw)}}
+.ticker{position:absolute;bottom:0;left:0;width:100%;z-index:8;background:var(--teal);color:var(--deep);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:9px 0;overflow:hidden;white-space:nowrap}
+.ticki{display:inline-flex;gap:60px;animation:tk 20s linear infinite}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── STRUTTURA ── */
+.sec{padding:5rem 0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+.sh{text-align:center;margin-bottom:3rem}
+.ey{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin-bottom:.5rem;display:block}
+.sh h2{font-family:'Pacifico',cursive;font-size:clamp(1.7rem,4vw,2.7rem);color:var(--deep);line-height:1.2}
+.sh p{font-size:.95rem;color:var(--muted);margin-top:.7rem;max-width:640px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+/* ── MAPPA ── */
+.mapsec{background:#0A3D62;padding:5rem 0}
+.mapsec .ey{color:var(--teal)}
+.mapsec .sh h2{color:#fff}
+.mapsec .sh p{color:rgba(255,255,255,.7)}
+#map{width:100%;height:500px;border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,.15);box-shadow:0 8px 40px rgba(0,0,0,.4)}
+.mleg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:1.5rem}
+.mli{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:rgba(255,255,255,.85)}
+.mld{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* ── ASSICURAZIONE ── */
+.assec{background:#fff5f5;border-top:4px solid #ef4444}
+.assec .ey{color:#ef4444}
+.assec .sh h2{color:#7f1d1d}
+.alert-box{background:#fef2f2;border:2px solid #fca5a5;border-radius:18px;padding:1.4rem 1.6rem;margin-bottom:2rem;display:flex;gap:1rem}
+.alert-box .ai{font-size:2.2rem;flex-shrink:0;line-height:1}
+.alert-box h3{font-size:1rem;font-weight:800;color:#991b1b;margin-bottom:.4rem}
+.alert-box p{font-size:.88rem;color:#7f1d1d;line-height:1.7}
+.ass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:2rem}
+.ass-card{background:#fff;border-radius:14px;padding:1.3rem;border:1px solid #fca5a5}
+.ass-card h3{font-size:.9rem;font-weight:800;color:#b91c1c;margin-bottom:.5rem}
+.ass-card p,.ass-card li{font-size:.86rem;color:#374151;line-height:1.7}
+.ass-card ul{padding-left:1.1rem;margin-top:.4rem}
+.ass-card a,.logcard a{color:#0ea5e9;font-weight:700}
+.ins-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:1.5rem}
+.ins-c{background:#fff;border-radius:14px;padding:1.1rem 1.2rem;border:1px solid var(--border);text-align:center}
+.ins-c .logo{font-size:1.8rem;margin-bottom:.4rem}
+.ins-c h4{font-size:.88rem;font-weight:800;color:var(--deep);margin-bottom:.3rem}
+.ins-c p{font-size:.8rem;color:var(--muted);line-height:1.5;margin-bottom:.6rem}
+.ins-price{font-size:1rem;font-weight:800;color:#059669;margin-bottom:.6rem}
+.ibtn{display:inline-block;background:var(--sky);color:#fff;text-decoration:none;font-size:.78rem;font-weight:800;padding:6px 14px;border-radius:20px}
+.warn-g{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:1.1rem 1.4rem;font-size:.88rem;color:#166534;line-height:1.7}
+.warn-g strong{color:#15803d}
+
+/* ── LOGISTICA ── */
+.logsec{background:var(--deep)}
+.logsec .ey{color:var(--teal)}
+.logsec .sh h2{color:#fff}
+.logsec .sh p{color:rgba(255,255,255,.7)}
+.loggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.logcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:1.5rem;transition:transform .25s}
+.logcard:hover{transform:translateY(-4px)}
+.logcard .ico{font-size:2rem;margin-bottom:.65rem;display:block}
+.logcard h3{font-size:.9rem;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem}
+.logcard p,.logcard li{font-size:.86rem;color:rgba(255,255,255,.73);line-height:1.65}
+.logcard ul{margin-top:.5rem;padding-left:1.1rem}
+.logcard li{margin-bottom:.2rem}
+.hl{color:var(--sun);font-weight:700}
+
+/* ── HOTEL ── */
+.htlsec{background:#f8fafc}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.hcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.07);border:2px solid transparent;transition:transform .3s,box-shadow .3s}
+.hcard:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.13)}
+.hcard.rec{border-color:var(--sky)}
+.hcard.lux{border-color:#a855f7}
+.hcard.lux2{border-color:#f59e0b}
+.hcard.rom{border-color:var(--coral)}
+.hphoto{height:210px;position:relative;overflow:hidden}
+.hphoto img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.hcard:hover .hphoto img{transform:scale(1.05)}
+.hphoto .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4.5rem}
+.hbdg{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:5px}
+.hbdg span{color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;display:inline-block}
+.bd-rec{background:var(--sky)}
+.bd-lux{background:#a855f7}
+.bd-rom{background:var(--coral)}
+.bd-hot{background:#ef4444}
+.hbody{padding:1.3rem 1.5rem 1.6rem}
+.stars{color:#f59e0b;font-size:13px;margin-bottom:.2rem}
+.hbody h3{font-size:1.15rem;font-weight:800;color:var(--deep);margin-bottom:.15rem}
+.hloc2{font-size:.82rem;color:var(--muted);margin-bottom:.6rem}
+.hbody>p{font-size:.88rem;color:#374151;line-height:1.7;margin-bottom:.8rem}
+.htags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.8rem}
+.htag{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700}
+.tbl{background:#f0f9ff;color:#0369a1;border:1px solid #bae6fd}
+.tpu{background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff}
+.tam{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.trd{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+.hdetail{background:#f8fafc;border-radius:10px;padding:.8rem 1rem;margin-bottom:.8rem}
+.hdetail h4{font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.hdetail li{font-size:.84rem;color:#374151;line-height:1.65;padding-left:1rem;position:relative}
+.hdetail li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:800}
+.hprice{background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:.6rem .9rem;font-size:.84rem;color:#166534;margin-bottom:.8rem}
+.hprice strong{font-weight:800}
+.hbtns{display:flex;gap:7px;flex-wrap:wrap}
+.hbtn{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:.79rem;font-weight:800;padding:7px 14px;border-radius:20px;transition:opacity .2s}
+.hbtn:hover{opacity:.85}
+.bk{background:var(--sky)}.ta{background:#00af87}.pu{background:#a855f7}.am{background:#f59e0b}
+.htl-note{background:#faf5ff;border:1.5px solid #d8b4fe;border-radius:14px;padding:1.1rem 1.4rem;margin-top:1.8rem;font-size:.88rem;color:#4c1d95;line-height:1.7}
+
+/* ── AUTO ── */
+.autosec{background:#0c4a6e}
+.autosec .ey{color:var(--sun)}
+.autosec .sh h2{color:#fff}
+.autosec .sh p{color:rgba(255,255,255,.7)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.acard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:1.3rem}
+.acard .ico{font-size:1.8rem;margin-bottom:.5rem}
+.acard h3{font-size:.88rem;font-weight:800;color:var(--sun);text-transform:uppercase;letter-spacing:1px;margin-bottom:.35rem}
+.acard p,.acard li{font-size:.84rem;color:rgba(255,255,255,.73);line-height:1.6}
+.acard ul{padding-left:1rem;margin-top:.3rem}
+.acard a{color:var(--teal);font-weight:700}
+.awarn{background:rgba(255,204,0,.1);border:1.5px solid rgba(255,204,0,.35);border-radius:12px;padding:1.1rem 1.3rem;color:#fef3c7;font-size:.87rem;line-height:1.65;margin-top:1.8rem}
+.awarn strong{color:var(--sun)}
+.acmps{display:flex;flex-wrap:wrap;gap:9px;margin-top:1.4rem}
+.acmp{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:.82rem;font-weight:800;padding:8px 16px;border-radius:26px;transition:background .2s}
+.acmp:hover{background:rgba(255,255,255,.2)}
+
+/* ── PROGRAMMA ── */
+.progsec{background:#f8fafc}
+.timeline{position:relative;display:flex;flex-direction:column}
+.timeline::before{content:'';position:absolute;left:58px;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--sky),var(--teal),var(--coral));border-radius:4px}
+.ditem{display:flex;gap:1.4rem;padding:1.6rem 0}
+.ddot{position:relative;z-index:2;min-width:54px;height:54px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.14);flex-shrink:0;margin-left:31px}
+.ddot span,.ddot strong{color:#fff;font-weight:800}
+.ddot strong{font-size:13px}
+.ddot span{font-size:9px}
+.dd1{background:linear-gradient(135deg,#38bdf8,#0ea5e9)}.dd2{background:linear-gradient(135deg,#a78bfa,#7c3aed)}.dd3{background:linear-gradient(135deg,#34d399,#059669)}.dd4{background:linear-gradient(135deg,#fb923c,#f97316)}.dd5{background:linear-gradient(135deg,#f472b6,#ec4899)}.dd6{background:linear-gradient(135deg,#4ade80,#22c55e)}.dd7{background:linear-gradient(135deg,#facc15,#eab308)}.dd8{background:linear-gradient(135deg,#94a3b8,#64748b)}
+.dcard{flex:1;background:#fff;border-radius:16px;padding:1.4rem 1.6rem;box-shadow:0 2px 16px rgba(0,0,0,.06);border:1px solid var(--border);transition:transform .25s}
+.dcard:hover{transform:translateX(4px)}
+.dhead{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.65rem}
+.dhead h3{font-size:1.05rem;font-weight:800;color:var(--deep)}
+.dtags{display:flex;flex-wrap:wrap;gap:4px}
+.dtag{font-size:10px;font-weight:700;padding:3px 9px;border-radius:18px}
+.db{background:#dbeafe;color:#1d4ed8}.dt{background:#dcfce7;color:#15803d}.dc{background:#ede9fe;color:#7c3aed}.df{background:#fef9c3;color:#854d0e}.dr{background:#ffe4e6;color:#be123c}.dv{background:#e0f2fe;color:#075985}
+.dcard p{font-size:.88rem;color:#374151;line-height:1.72;margin-bottom:.65rem}
+.dsub{background:#f8fafc;border-left:4px solid var(--sky);border-radius:0 10px 10px 0;padding:.8rem .95rem;margin-top:.65rem}
+.dsub h4{font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.dsub li{font-size:.85rem;color:#374151;line-height:1.65;padding-left:1rem;position:relative}
+.dsub li::before{content:'→';position:absolute;left:0;color:var(--sky)}
+.dtgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin-top:.9rem}
+.dti{background:#f0f9ff;border-radius:9px;padding:.65rem .85rem}
+.dtit{font-size:10px;font-weight:800;color:var(--sky);text-transform:uppercase;letter-spacing:1px}
+.dtia{font-size:.85rem;color:var(--text);font-weight:700;margin-top:1px}
+.dtid{font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:1px}
+.gmlink{display:inline-flex;align-items:center;gap:4px;background:#f0f9ff;color:#0369a1;text-decoration:none;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:18px;border:1px solid #bae6fd;margin-top:.5rem}
+
+/* ── SPIAGGE ── */
+.bsec{background:#fff}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.bcard{border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);background:#fff;border:1px solid var(--border);transition:transform .3s}
+.bcard:hover{transform:translateY(-6px)}
+.bphoto{height:200px;position:relative;overflow:hidden}
+.bphoto img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.bcard:hover .bphoto img{transform:scale(1.06)}
+.bphoto .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4.5rem}
+.bstars{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.45);color:#facc15;font-size:11px;font-weight:800;padding:3px 9px;border-radius:9px;backdrop-filter:blur(4px)}
+.bbody{padding:1.1rem 1.3rem 1.4rem}
+.bbody h3{font-size:1rem;font-weight:800;color:var(--deep);margin-bottom:.15rem}
+.bloc{font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
+.bbody>p{font-size:.85rem;color:#374151;line-height:1.68;margin-bottom:.65rem}
+.bmeta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.65rem}
+.bm{font-size:11px;font-weight:700;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;padding:2px 9px;border-radius:18px}
+.blinks{display:flex;gap:7px;flex-wrap:wrap}
+.bl2{display:inline-flex;align-items:center;gap:3px;font-size:.77rem;font-weight:800;padding:5px 11px;border-radius:18px;text-decoration:none;transition:opacity .2s}
+.bl2:hover{opacity:.8}
+.blm{background:#e8f5e9;color:#2e7d32}
+.blv{background:#fff8e1;color:#e65100}
+
+/* ── ESCURSIONI ── */
+.exsec{background:linear-gradient(135deg,#0f172a,#0c4a6e)}
+.exsec .ey{color:var(--teal)}
+.exsec .sh h2{color:#fff}
+.exsec .sh p{color:rgba(255,255,255,.7)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.excard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:18px;overflow:hidden;transition:transform .25s}
+.excard:hover{transform:translateY(-5px);background:rgba(255,255,255,.1)}
+.exphoto{height:155px;overflow:hidden;position:relative}
+.exphoto img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .4s}
+.excard:hover .exphoto img{transform:scale(1.05)}
+.exphoto .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.exbody{padding:1.1rem 1.3rem 1.3rem}
+.excard h3{font-size:.95rem;font-weight:800;color:var(--teal);margin-bottom:.2rem}
+.exmeta{font-size:.77rem;color:rgba(255,255,255,.48);margin-bottom:.55rem;display:flex;gap:10px;flex-wrap:wrap}
+.excard p{font-size:.84rem;color:rgba(255,255,255,.75);line-height:1.68;margin-bottom:.55rem}
+.excard li{font-size:.82rem;color:rgba(255,255,255,.68);line-height:1.6;padding-left:1rem;position:relative;margin-bottom:.15rem}
+.excard li::before{content:'›';position:absolute;left:0;color:var(--teal);font-weight:800}
+.excard ul{margin-bottom:.55rem}
+.extip{background:rgba(6,214,160,.12);border:1px solid rgba(6,214,160,.28);border-radius:9px;padding:.55rem .85rem;font-size:.81rem;color:#6ee7b7;line-height:1.55;margin-bottom:.6rem}
+.exlink{display:inline-flex;align-items:center;gap:4px;background:rgba(6,214,160,.15);border:1px solid rgba(6,214,160,.35);color:var(--teal);text-decoration:none;font-size:.79rem;font-weight:800;padding:5px 13px;border-radius:18px}
+
+/* ── CUCINA ── */
+.cucsec{background:#fffbf0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.fcard{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #fde68a;transition:transform .25s}
+.fcard:hover{transform:translateY(-4px)}
+.fphoto{height:110px;overflow:hidden}
+.fphoto img{width:100%;height:100%;object-fit:cover}
+.fphoto .fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.fbody{padding:.85rem 1rem;text-align:center}
+.fbody h3{font-size:.88rem;font-weight:800;color:#92400e;margin-bottom:.2rem}
+.fbody p{font-size:.8rem;color:var(--muted);line-height:1.55}
+
+/* ── PRATICI ── */
+.pratsec{background:#f1f5f9}
+.pratgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pratcard{background:#fff;border-radius:15px;padding:1.3rem;box-shadow:0 2px 12px rgba(0,0,0,.05);border:1px solid var(--border)}
+.pratcard .ico{font-size:1.8rem;margin-bottom:.5rem}
+.pratcard h3{font-size:.88rem;font-weight:800;color:var(--deep);margin-bottom:.4rem}
+.pratcard p,.pratcard li{font-size:.84rem;color:#374151;line-height:1.68}
+.pratcard ul{padding-left:1rem}
+.pratcard li{margin-bottom:.15rem}
+.pratcard a{color:var(--sky);font-weight:700}
+.thl{color:var(--coral);font-weight:700}
+
+/* ── CHECKLIST ── */
+.chksec{background:var(--deep)}
+.chksec .sh h2{color:#fff}
+.chksec .ey{color:var(--sun)}
+.chksec .sh p{color:rgba(255,255,255,.7)}
+.clgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.clcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:15px;padding:1.3rem}
+.clcard h3{font-size:.82rem;font-weight:800;color:var(--sun);text-transform:uppercase;letter-spacing:1px;margin-bottom:.85rem}
+.clcard ul{list-style:none;padding:0}
+.clcard li{font-size:.83rem;color:rgba(255,255,255,.8);line-height:1.6;padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;gap:7px;cursor:pointer;transition:color .2s}
+.clcard li:last-child{border-bottom:none}
+.clcard li::before{content:'○';color:rgba(255,255,255,.33);flex-shrink:0;font-size:13px}
+.clcard li.done{color:var(--teal);text-decoration:line-through}
+.clcard li.done::before{content:'●';color:var(--teal)}
+
+/* ── COSTI ── */
+.costsec{background:#fff}
+.cost-intro{text-align:center;max-width:700px;margin:0 auto 2.5rem;font-size:.92rem;color:var(--muted);line-height:1.7}
+.scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;margin-bottom:2.5rem}
+.scenario{border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.sc-head{padding:1.4rem 1.6rem;color:#fff}
+.sc-head h3{font-size:1.05rem;font-weight:800;margin-bottom:.2rem}
+.sc-head .tag{font-size:11px;font-weight:700;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:20px}
+.sc-head .total{font-family:'Pacifico',cursive;font-size:2rem;margin-top:.5rem;display:block}
+.sc-body{background:#fff;padding:1.3rem 1.6rem}
+.sc-row{display:flex;justify-content:space-between;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.86rem}
+.sc-row:last-child{border-bottom:none}
+.sc-label{color:#374151;font-weight:600}
+.sc-note{font-size:.75rem;color:var(--muted);display:block;margin-top:1px}
+.sc-val{font-weight:800;color:var(--deep);text-align:right;flex-shrink:0;margin-left:.5rem}
+.sc-val.tot{color:#059669;font-size:.95rem}
+.sblu{background:linear-gradient(135deg,#0ea5e9,#0369a1)}
+.sgrn{background:linear-gradient(135deg,#06D6A0,#059669)}
+.spup{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+.cost-notes{background:#f8fafc;border-radius:14px;padding:1.2rem 1.5rem}
+.cost-notes h4{font-size:.85rem;font-weight:800;color:var(--deep);margin-bottom:.75rem}
+.cost-notes li{font-size:.84rem;color:#374151;line-height:1.7;padding:.2rem 0;padding-left:1rem;position:relative}
+.cost-notes li::before{content:'ℹ';position:absolute;left:0;color:var(--sky)}
+
+/* ── LINKS ── */
+.lnksec{background:#f0f9ff}
+.lnkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.lnkcard{background:#fff;border-radius:14px;border:1px solid #bae6fd;padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.4rem;transition:transform .2s,box-shadow .2s}
+.lnkcard:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.09)}
+.lnkcard .ico{font-size:1.7rem}
+.lnkcard h3{font-size:.85rem;font-weight:800;color:var(--deep)}
+.lnkcard p{font-size:.78rem;color:var(--muted);line-height:1.5;flex:1}
+.lnkcard a{display:inline-flex;align-items:center;gap:4px;background:var(--sky);color:#fff;text-decoration:none;font-size:.78rem;font-weight:800;padding:6px 13px;border-radius:18px;margin-top:.2rem;width:fit-content}
+.lnkcard a:hover{background:#0284c7}
+
+footer{background:#020617;color:rgba(255,255,255,.5);text-align:center;padding:2.5rem 1rem;font-size:.85rem;line-height:1.8}
+.ftb{font-family:'Pacifico',cursive;font-size:1.5rem;color:var(--sun);display:block;margin-bottom:.5rem}
+@media(max-width:640px){.timeline::before{left:29px}.ddot{margin-left:2px;min-width:44px;height:44px}.ditem{gap:.7rem}#map{height:340px}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nb" href="#">Fede &amp; Leo 🌊</a>
+  <a href="#mappa">🗺️ Mappa</a>
+  <a href="#assicurazione">🛡️ Assicurazione</a>
+  <a href="#logistica">✈️ Logistica</a>
+  <a href="#alloggio">🏨 Hotel</a>
+  <a href="#auto">🚗 Auto</a>
+  <a href="#programma">📅 Programma</a>
+  <a href="#spiagge">🏖️ Spiagge</a>
+  <a href="#escursioni">⛵ Escursioni</a>
+  <a href="#cucina">🍽️ Cucina</a>
+  <a href="#pratici">💡 Consigli</a>
+  <a href="#checklist">✅ Checklist</a>
+  <a href="#costi">💰 Costi</a>
+  <a href="#links">🔗 Link</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sun-el"></div>
+  <div class="cld cl1"></div><div class="cld cl2"></div><div class="cld cl3"></div>
+  <div class="palms pl">🌴</div><div class="palms pr">🌴</div>
+  <div class="boatw"><span style="font-size:50px">⛵</span></div>
+  <div class="hero-cnt">
+    <span class="hbadge">☀️ Luglio 2025 · Lefkada, Grecia 🇬🇷</span>
+    <h1 class="htitle">Fede <span class="amp">&amp;</span> Leo</h1>
+    <p class="hsub">Il vademecum completo per la nostra settimana nel paradiso ionico — mappa interattiva, foto, link, programma e stima dei costi.</p>
+    <div class="hpills">
+      <a class="hpill" href="https://www.ryanair.com/it/it/voli-economici/bologna/preveza" target="_blank">✈️ Volo Ryanair BLQ→PVK</a>
+      <span class="hpill">🏖️ 17–24 Luglio · 7 notti</span>
+      <a class="hpill" href="https://www.discovercars.com/it/greece/preveza/pvk" target="_blank">🚗 Noleggio auto PVK</a>
+      <a class="hpill" href="https://www.getyourguide.it/lefkada-l89339/" target="_blank">⛵ Escursioni</a>
+    </div>
+    <div class="cdw">
+      <span class="cdlbl">Conto alla rovescia alla partenza</span>
+      <div class="cdrow">
+        <div class="cdb"><span class="cdn" id="cdg">—</span><span class="cdu">giorni</span></div>
+        <div class="cdb"><span class="cdn" id="cdh">—</span><span class="cdu">ore</span></div>
+        <div class="cdb"><span class="cdn" id="cdm">—</span><span class="cdu">min</span></div>
+        <div class="cdb"><span class="cdn" id="cds">—</span><span class="cdu">sec</span></div>
+      </div>
+    </div>
+  </div>
+  <svg style="position:absolute;bottom:0;left:0;width:100%;height:260px;pointer-events:none" viewBox="0 0 1440 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#38bdf8" fill-opacity=".7" d="M0,75 C240,35 480,125 720,75 C960,25 1200,115 1440,75 L1440,260 L0,260 Z"/>
+    <path fill="#0284c7" fill-opacity=".65" d="M0,105 C240,65 480,155 720,105 C960,55 1200,145 1440,105 L1440,260 L0,260 Z"/>
+    <path fill="#0c4a6e" fill-opacity=".95" d="M0,140 C240,100 480,185 720,140 C960,95 1200,180 1440,140 L1440,260 L0,260 Z"/>
+  </svg>
+  <div class="ticker"><div class="ticki">
+    <span>🌊 Lefkada · ☀️ Luglio 2025 · 🏖️ Porto Katsiki · ⛵ Meganisi · 🐠 Mar Ionio · 🍋 Ouzo &amp; Tzatziki · 🌅 Tramonti ionici · 🐙 Polipo alla griglia · 🏔️ Villaggi di montagna · 💙 Fede &amp; Leo</span>
+    <span>🌊 Lefkada · ☀️ Luglio 2025 · 🏖️ Porto Katsiki · ⛵ Meganisi · 🐠 Mar Ionio · 🍋 Ouzo &amp; Tzatziki · 🌅 Tramonti ionici · 🐙 Polipo alla griglia · 🏔️ Villaggi di montagna · 💙 Fede &amp; Leo</span>
+  </div></div>
+</section>
+
+<!-- MAPPA -->
+<section class="mapsec sec" id="mappa">
+  <div class="wrap">
+    <div class="sh">
+      <span class="ey">Orientati sull'isola</span>
+      <h2>Mappa interattiva di Lefkada</h2>
+      <p>Clicca sui marker colorati per dettagli su ogni luogo. Apre Google Maps con un clic.</p>
+    </div>
+    <div id="map"></div>
+    <div class="mleg">
+      <div class="mli"><div class="mld" style="background:#0ea5e9"></div>Spiagge</div>
+      <div class="mli"><div class="mld" style="background:#06D6A0"></div>Escursioni/Natura</div>
+      <div class="mli"><div class="mld" style="background:#f97316"></div>Villaggi</div>
+      <div class="mli"><div class="mld" style="background:#a855f7"></div>Hotel</div>
+      <div class="mli"><div class="mld" style="background:#ef4444"></div>Aeroporto</div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSICURAZIONE -->
+<section class="sec assec" id="assicurazione">
+  <div class="wrap">
+    <div class="sh">
+      <span class="ey">⚠️ Da leggere prima di prenotare qualsiasi cosa</span>
+      <h2>Assicurazione e cancellazione</h2>
+      <p>Con parenti con problemi di salute, la priorità assoluta è poter disdire tutto recuperando i soldi. Ecco come.</p>
+    </div>
+    <div class="alert-box">
+      <div class="ai">🛡️</div>
+      <div>
+        <h3>Strategia consigliata: doppia protezione</h3>
+        <p>Prenotate <strong>tutto con tariffa rimborsabile</strong> (hotel e auto a noleggio) e acquistate una <strong>polizza annullamento</strong> che copra anche il volo Ryanair (non rimborsabile per default). Così in caso di emergenza familiare recuperate il 90–100% di quanto speso. Il costo dell'assicurazione è circa €50–80 per la coppia: pochissimo rispetto alla tranquillità.</p>
+      </div>
+    </div>
+    <div class="ass-grid">
+      <div class="ass-card">
+        <h3>✈️ Volo Ryanair — cosa succede se cancelli</h3>
+        <p>Ryanair <strong>non rimborsa</strong> le tariffe standard. Opzioni:</p>
+        <ul>
+          <li><strong>Polizza terze parti</strong> (consigliato): copre il costo del volo se annulli per malattia di un familiare stretto</li>
+          <li><strong>Assicurazione Ryanair/AXA</strong>: proposta al momento dell'acquisto, copre malattia propria e di parenti conviventi</li>
+          <li>Le tasse aeroportuali (~€15–20) si recuperano sempre, anche senza assicurazione</li>
+          <li><a href="https://www.ryanair.com/it/it/utili-informazioni/centro-assistenza/assistenza-passeggeri" target="_blank">Centro assistenza Ryanair →</a></li>
+        </ul>
+      </div>
+      <div class="ass-card">
+        <h3>🏨 Hotel — prenota SEMPRE tariffa rimborsabile</h3>
+        <p>Su Booking.com seleziona "Cancellazione gratuita". Costa €10–20 in più a notte ma permette di annullare senza penali fino a 24–72h prima.</p>
+        <ul>
+          <li>Leggi sempre la finestra di cancellazione (es. "gratis fino al 10 luglio")</li>
+          <li>Salva la mail di conferma con le condizioni</li>
+          <li>Evita le tariffe "Non rimborsabile" anche se più economiche</li>
+          <li>Se il sito non offre tariffa flessibile, contatta direttamente l'hotel</li>
+        </ul>
+      </div>
+      <div class="ass-card">
+        <h3>🚗 Auto a noleggio — cancellazione gratuita</h3>
+        <p>La maggior parte dei comparatori offre cancellazione gratuita fino al momento del ritiro. Filtra per questa opzione.</p>
+        <ul>
+          <li>Discovercars.com: filtra "Free cancellation"</li>
+          <li>Rentalcars.com: stessa opzione disponibile</li>
+          <li>Se cancelli, fallo prima possibile — le auto si riprenotano subito</li>
+          <li>Non serve giustificare la cancellazione</li>
+        </ul>
+      </div>
+      <div class="ass-card">
+        <h3>🎫 Escursioni — rischio minimo</h3>
+        <p>Le escursioni prenotate sul posto (gita in barca a Nidri) si pagano il giorno stesso: rischio zero. Quelle su GetYourGuide hanno solitamente cancellazione gratuita 24h prima.</p>
+        <ul>
+          <li>Cerca sempre il badge "Cancellazione gratuita"</li>
+          <li>Per le escursioni minori preferisci pagare in loco</li>
+          <li>Se cancelli online su GetYourGuide il rimborso arriva in 3–5 giorni</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="font-size:1rem;font-weight:800;color:#7f1d1d;margin-bottom:1.1rem">Confronto polizze annullamento — malattia familiare coperta</h3>
+    <div class="ins-row">
+      <div class="ins-c"><div class="logo">🔵</div><h4>Allianz Travel Cancel</h4><p>Copre malattia grave di familiari, infortuni, emergenze. Rimborsa le spese non rimborsabili (volo incluso). Assistenza 24h in italiano.</p><div class="ins-price">~€40–70/coppia</div><a class="ibtn" href="https://www.allianz-assicurazioneviaggio.it/assicurazione-viaggi/travel-cancel.html" target="_blank">Preventivo →</a></div>
+      <div class="ins-c"><div class="logo">🟢</div><h4>Heymondo</h4><p>Gestione tramite app, copertura medica illimitata + annullamento. Copre rientro anticipato per emergenza familiare.</p><div class="ins-price">~€25–55/coppia</div><a class="ibtn" href="https://heymondo.it/assicurazione-viaggio/" target="_blank">Preventivo →</a></div>
+      <div class="ins-c"><div class="logo">🟠</div><h4>Columbus ABC</h4><p>Polizza storica italiana dal 1988. Assistenza + bagaglio + cancellazione. Rimborso fino a €2.000 per annullamento.</p><div class="ins-price">~€50–65/coppia</div><a class="ibtn" href="https://www.columbusassicurazioni.it/" target="_blank">Preventivo →</a></div>
+      <div class="ins-c"><div class="logo">⚖️</div><h4>Segugio (comparatore)</h4><p>Confronta oltre 10 compagnie italiane in un click. Per trovare il miglior rapporto prezzo/copertura.</p><div class="ins-price">da €1,60/giorno</div><a class="ibtn" href="https://assicurazioni.segugio.it/assicurazione-viaggio.html" target="_blank">Confronta →</a></div>
+    </div>
+    <div class="warn-g"><strong>⚠️ Attenzione alle malattie preesistenti:</strong> La maggior parte delle polizze copre l'annullamento per malattia <em>improvvisa</em> di un familiare, ma <strong>non per peggioramenti di condizioni già note</strong> al momento della stipula. Leggete con attenzione le clausole. Se la situazione familiare è delicata, valutate polizze con clausola "Any Reason" (più costosa, ma copre qualsiasi motivo). <strong>Attivate la polizza entro 24–48h dalla prima prenotazione</strong> per la massima copertura.</div>
+  </div>
+</section>
+
+<!-- LOGISTICA -->
+<section class="sec logsec" id="logistica">
+  <div class="wrap">
+    <div class="sh"><span class="ey">Come ci arriviamo</span><h2>Logistica del viaggio</h2><p>Volo, aeroporto, documenti, clima e budget orientativo tutto in un posto.</p></div>
+    <div class="loggrid">
+      <div class="logcard"><span class="ico">✈️</span><h3>Il volo</h3><p>Ryanair è l'<span class="hl">unica compagnia con volo diretto</span> da Bologna (BLQ) a Preveza Aktion (PVK). Durata: ~1h 55m. Volo mattutino il 17 luglio, rientro il 24.</p><ul><li>Prenota su <a href="https://www.ryanair.com/it/it/voli-economici/bologna/preveza" target="_blank">ryanair.com →</a></li><li>Check-in online obbligatorio (24h prima)</li><li>Bagaglio a mano 40×20×25 cm incluso gratis</li><li>Trolley in stiva: prenota online (più economico)</li><li>In aeroporto almeno 2h prima del decollo</li></ul></div>
+      <div class="logcard"><span class="ico">🛬</span><h3>Aeroporto Preveza (PVK)</h3><p>L'<span class="hl">Aktion National Airport</span> è a ~25 km dall'isola. Piccolo scalo estivo: bagagli rapidi, niente caos.</p><ul><li>Desk autonoleggio nel terminal arrivi</li><li>ATM disponibile in aeroporto</li><li>Taxi per Lefkada città: ~€30</li><li>Bus KTEL: ~€2 — ferma davanti all'aeroporto</li><li><a href="https://www.google.com/maps/search/?api=1&query=Preveza+Aktion+Airport+Greece" target="_blank">Google Maps aeroporto →</a></li></ul></div>
+      <div class="logcard"><span class="ico">🛂</span><h3>Documenti</h3><p>Grecia = UE. Basta la <span class="hl">carta d'identità</span>. Porta anche:</p><ul><li>Patente di guida originale (per auto)</li><li>Carta di credito intestata al conducente</li><li>Tessera sanitaria europea (TEAM)</li><li>Polizza assicurativa stampata o screenshot</li><li>Voucher hotel e auto a noleggio</li></ul></div>
+      <div class="logcard"><span class="ico">🗺️</span><h3>Lefkada — info rapide</h3><p>L'<span class="hl">unica isola greca senza traghetto</span>: ponte mobile dalla terraferma. Mar Ionio, 303 km².</p><ul><li>Da nord a sud: ~40 km in auto (~50 min)</li><li>Fuso orario: UTC+3 (+2h rispetto all'Italia)</li><li>Valuta: Euro €</li><li>Lingua: greco (inglese ovunque)</li><li><a href="https://it.wikipedia.org/wiki/Leucade" target="_blank">Wikipedia Lefkada →</a></li></ul></div>
+      <div class="logcard"><span class="ico">🌡️</span><h3>Clima a luglio</h3><p>Luglio: <span class="hl">28–36°C</span> di giorno, zero pioggia. Vento ionico pomeridiano rinfresca. Serate piacevoli (~22°C).</p><ul><li>Costa ovest: ventosa nel pomeriggio</li><li>Costa est: riparata, mare piatto tutto il giorno</li><li>Mare: ~26–27°C</li><li><a href="https://www.meteoblue.com/it/tempo/settimana/lefkada_grecia" target="_blank">Meteo Lefkada →</a></li></ul></div>
+      <div class="logcard"><span class="ico">🌉</span><h3>Il ponte mobile</h3><p>Lefkada è collegata alla terraferma da un <span class="hl">ponte mobile di 50 m</span> che si apre per le barche. L'arrivo sull'isola è spettacolare: la laguna salata rosa sotto, i fenicotteri, il paese in lontananza.</p><ul><li>Si percorre in auto: nessun pedaggio</li><li>Si apre periodicamente per le imbarcazioni</li><li>Pausa massima: qualche minuto</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTEL -->
+<section class="sec htlsec" id="alloggio">
+  <div class="wrap">
+    <div class="sh"><span class="ey" style="color:var(--sky)">Dove dormire — 4 opzioni</span><h2>Hotel e Resort</h2><p>Due charme e due luxury. Qualunque scegliate, prenotate sempre con tariffa rimborsabile!</p></div>
+    <div class="hgrid">
+
+      <!-- THOMAIS -->
+      <div class="hcard rec">
+        <div class="hphoto">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Thomais Hotel">
+          <div class="fallback" style="display:none;background:linear-gradient(135deg,#b2f0e8,#38bdf8)">🏨</div>
+          <div class="hbdg"><span class="bd-rec">⭐ Consigliato</span></div>
+        </div>
+        <div class="hbody">
+          <div class="stars">★★★★</div>
+          <h3>Thomais Boutique Hotel</h3>
+          <div class="hloc2">📍 Nikiana — costa est, 12 km da Lefkada città · Spiaggia a 300 m</div>
+          <p>Hotel 4 stelle di charme con posizione centrale sull'isola. Piscina stagionale, ristorante, bar e staff che organizza escursioni per gli ospiti. Ogni camera ha il balcone. La base perfetta per esplorare tutta Lefkada.</p>
+          <div class="htags"><span class="htag tbl">Piscina outdoor</span><span class="htag tbl">Ristorante</span><span class="htag tbl">Tour organizzati</span><span class="htag tbl">Colazione inclusa</span><span class="htag tbl">Balcone</span></div>
+          <div class="hdetail"><h4>Perché sceglierlo</h4><ul>
+            <li>Posizione centrale: tutta l'isola entro 40 min in auto</li>
+            <li>Staff organizza escursioni senza muoversi dall'hotel</li>
+            <li>Charme autentico senza prezzi da resort</li>
+            <li>Spiaggia di Nikiana a 300 m a piedi</li>
+          </ul></div>
+          <div class="hprice">💰 Stima luglio: <strong>€80–140/notte</strong> coppia — tariffa rimborsabile disponibile</div>
+          <div class="hbtns">
+            <a class="hbtn bk" href="https://www.booking.com/hotel/gr/thomais-boutique.it.html" target="_blank">📅 Booking.com</a>
+            <a class="hbtn ta" href="https://www.tripadvisor.it/Hotel_Review-g189460-d1501340-Reviews-Thomais_Boutique_Hotel-Lefkada_Ionian_Islands.html" target="_blank">💬 TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERENITY -->
+      <div class="hcard rom">
+        <div class="hphoto">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Serenity Suites">
+          <div class="fallback" style="display:none;background:linear-gradient(135deg,#fde68a,#fb923c)">🌿</div>
+          <div class="hbdg"><span class="bd-rom">💙 Romantico</span></div>
+        </div>
+        <div class="hbody">
+          <div class="stars">★★★★</div>
+          <h3>Serenity Boutique Suites</h3>
+          <div class="hloc2">📍 Athani — altopiano vista costa ovest · Vicino Porto Katsiki</div>
+          <p>Bijoux romantico immerso in un bosco di ulivi sulle colline di Athani, con vista mozzafiato sul Mar Ionio. Solo adulti. Silenzio totale, natura attorno, tramonto sull'Ionio dalla terrazza. Vicinissimo a Porto Katsiki ed Egremni.</p>
+          <div class="htags"><span class="htag trd">Solo adulti</span><span class="htag trd">Vista Ionio</span><span class="htag trd">Silenzio totale</span><span class="htag trd">Vicino Porto Katsiki</span></div>
+          <div class="hdetail"><h4>Perché sceglierlo</h4><ul>
+            <li>La scelta più romantica dell'isola — atmosfera magica</li>
+            <li>Le spiagge più belle (Porto Katsiki, Egremni) a pochi km</li>
+            <li>Vista tramonto sul Mar Ionio incomparabile</li>
+            <li>Isolamento totale — nessun turista di passaggio</li>
+          </ul></div>
+          <div class="hprice">💰 Stima luglio: <strong>€90–160/notte</strong> coppia — tariffa rimborsabile disponibile</div>
+          <div class="hbtns">
+            <a class="hbtn bk" href="https://www.booking.com/hotel/gr/serenity-boutique-suites.it.html" target="_blank">📅 Booking.com</a>
+            <a class="hbtn ta" href="https://www.tripadvisor.it/Hotel_Review-g1188986-d2216283-Reviews-Serenity_Boutique_Suites-Athani_Lefkada_Ionian_Islands.html" target="_blank">💬 TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTO GALINI -->
+      <div class="hcard lux">
+        <div class="hphoto">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Porto Galini Resort">
+          <div class="fallback" style="display:none;background:linear-gradient(135deg,#e9d5ff,#a855f7)">🌟</div>
+          <div class="hbdg"><span class="bd-lux">✨ Luxury 5★</span><span class="bd-hot">🏖️ Spiaggia privata</span></div>
+        </div>
+        <div class="hbody">
+          <div class="stars">★★★★★</div>
+          <h3>Porto Galini Seaside Resort &amp; Spa</h3>
+          <div class="hloc2">📍 Nikiana — fronte mare con spiaggia privata · 40.000 m² di parco</div>
+          <p>Il resort 5 stelle più completo di Lefkada. Spiaggia privata con lettini inclusi, 2 piscine outdoor, spa con 2 piscine indoor riscaldate, sauna, bagno turco, palestra con vista mare, 3 campi da tennis, yoga pavilion. Colazione buffet di altissimo livello.</p>
+          <div class="htags"><span class="htag tpu">Spiaggia privata</span><span class="htag tpu">Spa + piscine indoor</span><span class="htag tpu">2 piscine outdoor</span><span class="htag tpu">Tennis + Palestra</span><span class="htag tpu">Ristorante gourmet</span><span class="htag tpu">Transfer aeroporto</span></div>
+          <div class="hdetail"><h4>Perché sceglierlo</h4><ul>
+            <li>Spiaggia privata con lettini inclusi — zero code, zero ombrelloni a pagamento</li>
+            <li>Spa di livello internazionale: piscine riscaldate, sauna, bagno turco</li>
+            <li>Stesso distretto del Thomais (Nikiana) — posizione centralissima</li>
+            <li>Il migliore dell'isola per chi vuole un'esperienza resort completa</li>
+          </ul></div>
+          <div class="hprice">💰 Stima luglio: <strong>€180–320/notte</strong> coppia — chiedi tariffa flessibile</div>
+          <div class="hbtns">
+            <a class="hbtn pu" href="https://www.booking.com/hotel/gr/porto-galini-seaside-resort-amp-spa.it.html" target="_blank">📅 Booking.com</a>
+            <a class="hbtn ta" href="https://www.tripadvisor.it/Hotel_Review-g1188979-d479099-Reviews-Porto_Galini_Seaside_Resort_Spa-Nikiana_Lefkada_Ionian_Islands.html" target="_blank">💬 TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- KATOUNA -->
+      <div class="hcard lux2">
+        <div class="hphoto">
+          <img src="https://images.unsplash.com/photo-1615880484746-a134be9a6ecf?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Katouna Suites">
+          <div class="fallback" style="display:none;background:linear-gradient(135deg,#fef3c7,#f59e0b)">💫</div>
+          <div class="hbdg"><span class="bd-lux" style="background:#f59e0b">✨ Luxury 5★</span><span class="bd-hot" style="background:#a855f7">♾️ Adults Only</span></div>
+        </div>
+        <div class="hbody">
+          <div class="stars">★★★★★</div>
+          <h3>Katouna Suites Luxury Boutique</h3>
+          <div class="hloc2">📍 Katouna — collina panoramica · 8 km da Lefkada città</div>
+          <p>Boutique 5 stelle per soli adulti, aperto nel 2019. Infinity pool che sembra tuffarsi nel Mar Ionio, 10 suite spaziose con design minimalista di lusso, Nespresso, colazione à la carte. BBQ tre sere a settimana. Vista a 360° sull'isola e sul mare.</p>
+          <div class="htags"><span class="htag tam">Infinity pool panoramica</span><span class="htag tam">Solo adulti</span><span class="htag tam">Design di lusso</span><span class="htag tam">Colazione à la carte</span><span class="htag tam">Nespresso</span><span class="htag tam">Vista 360°</span></div>
+          <div class="hdetail"><h4>Perché sceglierlo</h4><ul>
+            <li>Infinity pool con vista sul Mar Ionio: al tramonto è indimenticabile</li>
+            <li>Solo 10 suite — servizio personalissimo, non un hotel di massa</li>
+            <li>Colazione à la carte invece della solita buffet anonima</li>
+            <li>Silenzio e privacy garantiti da position collinare</li>
+          </ul></div>
+          <div class="hprice">💰 Stima luglio: <strong>€150–270/notte</strong> coppia — chiedi tariffa flessibile</div>
+          <div class="hbtns">
+            <a class="hbtn am" href="https://www.booking.com/hotel/gr/katouna-suites-luxury-boutique.it.html" target="_blank">📅 Booking.com</a>
+            <a class="hbtn ta" href="https://www.tripadvisor.it/Hotel_Review-g189460-d17467093-Reviews-Katouna_Suites_Luxury_Boutique_Hotel_Adults_Only-Lefkada_Ionian_Islands.html" target="_blank">💬 TripAdvisor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="htl-note"><strong>🛡️ Regola d'oro:</strong> Qualunque hotel scegliate, cercate sempre la tariffa "<strong>Cancellazione gratuita</strong>" su Booking.com. Se non la trovate, contattateli direttamente — molti hotel offrono tariffe flessibili fuori dai portali, specie per soggiorni di 7 notti. Conservate sempre la mail di conferma con le condizioni di cancellazione stampata o salvata.</div>
+  </div>
+</section>
+
+<!-- AUTO -->
+<section class="sec autosec" id="auto">
+  <div class="wrap">
+    <div class="sh"><span class="ey">Muoversi sull'isola</span><h2>Auto a noleggio — indispensabile</h2><p>Senza auto non si va da nessuna parte. Le spiagge più belle sono irraggiungibili coi bus. Ma guidare qui è un piacere.</p></div>
+    <div class="agrid">
+      <div class="acard"><div class="ico">📋</div><h3>Come prenotare</h3><p>Prenota online con almeno <strong>2 mesi di anticipo</strong>. In luglio i prezzi triplicano e le auto si esauriscono. Filtra sempre per "cancellazione gratuita".</p><ul><li><a href="https://www.discovercars.com/it/greece/preveza/pvk" target="_blank">discovercars.com →</a></li><li><a href="https://www.kayak.it/Autonoleggio-Aeroporto-di-Preveza-Aktion.PVK.cap.ksp" target="_blank">kayak.it →</a></li><li><a href="https://www.rentalcars.com/it/airport/gr/pvk/" target="_blank">rentalcars.com →</a></li></ul></div>
+      <div class="acard"><div class="ico">💵</div><h3>Costi orientativi</h3><p>In luglio stima <strong>€25–40/giorno</strong> per una compatta (es. VW Polo, Toyota Yaris). Per 7 giorni: €200–280 totali.</p><ul><li>Economy: sufficiente per 2 + bagagli</li><li>La "cancellazione gratuita" costa ~€5/gg in più — vale!</li><li>Assicurazione CDW spesso inclusa</li><li>Serve carta di credito, non bancomat</li></ul></div>
+      <div class="acard"><div class="ico">🔑</div><h3>Al ritiro (terminal arrivi)</h3><p>Avis, Budget, Europcar, Hertz tutti presenti al terminal arrivi PVK.</p><ul><li>Porta: patente originale, carta di credito, documento, voucher</li><li>Fotografa i danni esistenti prima di firmare</li><li>Rifiuta upgrade inutili al desk</li><li>Chiedi dove sono le stazioni di servizio vicine</li></ul></div>
+      <div class="acard"><div class="ico">⛽</div><h3>Carburante e restituzione</h3><p>Scegli sempre la politica <strong>"pieno su pieno"</strong>. Fai il pieno prima di rientrare in aeroporto.</p><ul><li>2 stazioni di servizio a pochi km dall'aeroporto</li><li>Carburante: ~€1,80–2,00/litro</li><li>Costo stimato: €10–15/giorno</li><li>Conserva sempre la ricevuta del rifornimento</li></ul></div>
+      <div class="acard"><div class="ico">🛣️</div><h3>Come si guida</h3><p>Destra come in Italia. Strade statali buone. Verso le spiagge ovest: strette e tortuose.</p><ul><li>Porto Katsiki: tornanti impegnativi — vai piano</li><li>Limite in città: 50 km/h</li><li>Extraurbano: 90 km/h</li><li>Attenzione a quad e motorini!</li></ul></div>
+      <div class="acard"><div class="ico">📍</div><h3>Navigazione</h3><p>Google Maps funziona benissimo. Roaming UE gratuito con SIM italiana.</p><ul><li>Scarica la mappa offline di Lefkada su Google Maps prima di partire</li><li>Maps.me per sentieri off-road</li><li>Copertura 4G buona nelle zone principali</li><li>In montagna può mancare segnale</li></ul></div>
+    </div>
+    <div class="awarn">⚠️ <strong>Assicurazione auto:</strong> Al desk vi propongono coperture extra a €15–25/gg. Se avete una carta di credito con copertura noleggio auto inclusa (AmEx Gold, Visa/MC Infinite), potete rifiutarle — verificate con la vostra banca prima di partire. In ogni caso assicuratevi di avere la CDW coperta.</div>
+    <div class="acmps">
+      <a class="acmp" href="https://www.discovercars.com/it/greece/preveza/pvk" target="_blank">🔍 Discovercars</a>
+      <a class="acmp" href="https://www.kayak.it/Autonoleggio-Aeroporto-di-Preveza-Aktion.PVK.cap.ksp" target="_blank">🔍 Kayak</a>
+      <a class="acmp" href="https://www.rentalcars.com/it/airport/gr/pvk/" target="_blank">🔍 RentalCars</a>
+      <a class="acmp" href="https://www.europcar.it/it-it/places/noleggio-auto-greece/preveza/preveza-aktion-aeroporto" target="_blank">🔍 Europcar</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMA -->
+<section class="sec progsec" id="programma">
+  <div class="wrap">
+    <div class="sh"><span class="ey" style="color:var(--sky)">Il calendario</span><h2>Programma giorno per giorno</h2><p>8 giorni nel dettaglio. Usatelo come traccia, non come obbligo!</p></div>
+    <div class="timeline">
+
+      <div class="ditem"><div class="ddot dd1"><strong>17</strong><span>LUG</span></div>
+      <div class="dcard"><div class="dhead"><h3>Giorno 1 — Arrivo e primo assaggio</h3><div class="dtags"><span class="dtag dv">✈️ Viaggio</span><span class="dtag dr">🌅 Relax</span></div></div>
+      <p>Volo mattutino da Bologna. Atterraggio a Preveza, ritiro auto al terminal arrivi. Trasferimento all'hotel (~30 min) passando sul <strong>ponte mobile</strong> con la laguna salata rosa abitata da fenicotteri — già uno spettacolo. Check-in, pausa. Pomeriggio: passeggiata a <strong>Lefkada città</strong>, casette colorate, lungomare, primo frappé greco ghiacciato. Cena in taverna sul porto.</p>
+      <div class="dtgrid"><div class="dti"><div class="dtit">Mattina presto</div><div class="dtia">Volo da Bologna</div><div class="dtid">In aeroporto 2h prima</div></div><div class="dti"><div class="dtit">~10:30</div><div class="dtia">Atterraggio + auto</div><div class="dtid">Desk nel terminal arrivi</div></div><div class="dti"><div class="dtit">Pomeriggio</div><div class="dtia">Lefkada città</div><div class="dtid">Passeggiata, caffè, shopping</div></div><div class="dti"><div class="dtit">Sera</div><div class="dtia">Cena in taverna</div><div class="dtid">Sul porto o vicino all'hotel</div></div></div>
+      <a class="gmlink" href="https://www.google.com/maps/search/?api=1&query=Lefkada+Town+Greece" target="_blank">📍 Lefkada città su Google Maps</a>
+      </div></div>
+
+      <div class="ditem"><div class="ddot dd2"><strong>18</strong><span>LUG</span></div>
+      <div class="dcard"><div class="dhead"><h3>Giorno 2 — Cultura e primo mare</h3><div class="dtags"><span class="dtag dc">🏛️ Cultura</span><span class="dtag db">🏖️ Spiaggia</span></div></div>
+      <p>Mattino: <strong>Fortezza Veneziana di Agia Mavra</strong> (1302 d.C., ~€2–3 ingresso, vista sulla laguna con fenicotteri) e poi il <strong>Monastero di Panagia Faneromeni</strong> con vista panoramica — abbigliamento consono, ingresso libero. Pranzo in città. Pomeriggio: <strong>spiaggia Agios Ioannis</strong> — i tre mulini a vento bianchi, kitesurf pomeridiano spettacolare.</p>
+      <div class="dsub"><h4>Fortezza Agia Mavra — dettagli</h4><ul><li>Ingresso: ~€2–3. Orari: ~8:30–15:00 in estate</li><li>Scarpe comode, terreno irregolare</li><li>La laguna sotto ha i fenicotteri nelle ore mattutine</li></ul></div>
+      <a class="gmlink" href="https://www.google.com/maps/search/?api=1&query=Agia+Mavra+Castle+Lefkada+Greece" target="_blank">📍 Fortezza Agia Mavra su Maps</a>
+      </div></div>
+
+      <div class="ditem"><div class="ddot dd3"><strong>19</strong><span>LUG</span></div>
+      <div class="dcard"><div class="dhead"><h3>Giorno 3 — Gita in barca: Meganisi + Grotta Papanikolis</h3><div class="dtags"><span class="dtag dt">⛵ Tour barca</span></div></div>
+      <p>Escursione in caicco da <strong>Nidri</strong>. Prima tappa: isola di <strong>Meganisi</strong> con acque smeraldo e il borgo di Spartohori tra le bougainvillee. Poi la <strong>Grotta di Papanikolis</strong> — caverna marina accessibile solo dal mare, acqua verde luminescente, usata come nascondiglio da un sommergibile greco nella WWII. Un'emozione che non si dimentica.</p>
+      <div class="dsub"><h4>Come organizzare</h4><ul><li>Prenota il giorno prima a Nidri sul lungomare: ~€40–60/pers</li><li>Pranzo a bordo spesso incluso — verifica alla prenotazione</li><li>Porta snorkel, crema solare, cappello, acqua</li><li>Mal di mare? Pastiglia 1h prima</li></ul></div>
+      <a class="gmlink" href="https://www.google.com/maps/search/?api=1&query=Nidri+Lefkada+port+Greece" target="_blank">📍 Porto di Nidri su Google Maps</a>
+      </div></div>
+
+      <div class="ditem"><div class="ddot dd4"><strong>20</strong><span>LUG</span></div>
+      <div class="dcard"><div class="dhead"><h3>Giorno 4 — Porto Katsiki ed Egremni: il paradiso</h3><div class="dtags"><span class="dtag db">🏖️ Spiagge iconiche</span><span class="dtag df">🐙 Cena Vasiliki</span></div></div>
+      <p>La giornata che non si dimentica. Partenza per <strong>Vasiliki</strong> (40 km sud, ~50 min). Da qui <strong>taxi boat</strong> per Porto Katsiki — 110 gradini verso la spiaggia più bella d'Europa, sabbia bianchissima tra scogliere a picco, acqua cristallina. Poi <strong>Egremni</strong>: spiaggia selvaggia lunga 2 km, solo in barca, acque profonde verde scuro. Cena al porto di Vasiliki sotto gli eucalipti con pesce freschissimo.</p>
+      <div class="dsub"><h4>Taxi boat da Vasiliki</h4><ul><li>Partenze ~10:00–11:00 dal porto di Vasiliki</li><li>Costo A/R: ~€15–20 a persona</li><li>Porta acqua abbondante e scarpe con suola per i gradini</li><li>Ombrelloni in spiaggia: ~€8–10</li></ul></div>
+      <a class="gmlink" href="https://www.google.com/maps/search/?api=1&query=Porto+Katsiki+beach+Lefkada+Greece" target="_blank">📍 Porto Katsiki su Google Maps</a>
+      </div></div>
+
+      <div class="ditem"><div class="ddot dd5"><strong>21</strong><span>LUG</span></div>
+      <div class="dcard"><div class="dhead"><h3>Giorno 5 — Agios Nikitas e villaggi di montagna</h3><div class="dtags"><span class="dtag dc">🏘️ Villaggi</span><span class="dtag db">🏖️ Kathisma</span></div></div>
+      <p>Mattino: <strong>Agios Nikitas</strong> — il borgo più pittoresco dell'isola, con taverne ombreggiate, porticciolo colorato e un'atmosfera fuori dal tempo. Poi <strong>spiaggia Kathisma</strong> (sabbiosa, attrezzata, beach bar). Nel tardo pomeriggio, entroterra: <strong>Karia</strong> (merletti tradizionali e donne che ricamano) e <strong>Eglouvi</strong> a 700 m di quota — case di pietra, lenticchie DOP, tramonto sui terrazzamenti di olivi.</p>
+      <div class="dsub"><h4>Eglouvi in montagna</h4><ul><li>700 m slm — porta una felpa (10°C più fresco)</li><li>Le lenticchie DOP si comprano nei negozietti: ottimo souvenir</li><li>Karia: famosa per i merletti di pizzo fatti a mano</li></ul></div>
+      <a class="gmlink" href="https://www.google.com/maps/search/?api=1&query=Agios+Nikitas+village+Lefkada+Greece" target="_blank">📍 Agios Nikitas su Google Maps</a>
+      </div></div>
+
+      <div class="ditem"><div class="ddot dd6"><strong>22</strong><span>LUG</span></div>
+      <div class="dcard"><div class="dhead"><h3>Giorno 6 — Sivota e snorkeling a Poros</h3><div class="dtags"><span class="dtag db">🤿 Snorkeling</span><span class="dtag df">🐟 Pesce fresco</span></div></div>
+      <p>Mattino: <strong>spiaggia di Poros</strong> (Mikros Gialos) sulla costa est — sabbia fine, mare piatto e cristallino, visibilità fino a 5–6 m. Ideale per snorkeling: portate la vostra maschera! Pomeriggio: <strong>Sivota</strong>, il porticciolo nascosto più bello dell'isola. Acque turchesi che riflettono le barche a vela, taverne di pesce sul molo con il pescato del giorno. Serata romantica con vino bianco greco (Assyrtiko) e polipo alla griglia.</p>
+      <div class="dsub"><h4>Snorkeling a Poros</h4><ul><li>Porta maschera e boccaglio da casa — l'attrezzatura in affitto è scarsa</li><li>Meglio la mattina — mare piatto prima del vento pomeridiano</li><li>Acque della costa est: calme e trasparenti tutto il giorno</li></ul></div>
+      <a class="gmlink" href="https://www.google.com/maps/search/?api=1&query=Sivota+Lefkada+Greece" target="_blank">📍 Sivota su Google Maps</a>
+      </div></div>
+
+      <div class="ditem"><div class="ddot dd7"><strong>23</strong><span>LUG</span></div>
+      <div class="dcard"><div class="dhead"><h3>Giorno 7 — Cascate di Dimosari e spiaggia libera</h3><div class="dtags"><span class="dtag dc">🌿 Natura</span><span class="dtag db">🏖️ Mare</span><span class="dtag df">🍋 Ultima cena</span></div></div>
+      <p>Mattino: <strong>Cascate di Dimosari</strong> vicino a Nidri — sentiero di 15 min nel verde che porta a cascate di 15 m con pozze naturali dove fare il bagno. Acqua gelida anche in luglio. Pomeriggio: spiaggia preferita della settimana, per un ultimo bagno nell'Ionio. Sera: shopping souvenir a Nidri (olio, miele, lenticchie) e ultima cena speciale sul lungomare di Lefkada città. Brindisi con ouzo al tramonto.</p>
+      <div class="dsub"><h4>Cascate di Dimosari</h4><ul><li>Parcheggio gratuito, sentiero segnalato — parti la mattina presto</li><li>Scarpe con suola (sentiero scivoloso vicino all'acqua)</li><li>Porta asciugamano — si può fare il bagno nelle pozze</li></ul></div>
+      <a class="gmlink" href="https://www.google.com/maps/search/?api=1&query=Dimosari+Waterfall+Nidri+Lefkada+Greece" target="_blank">📍 Cascate Dimosari su Google Maps</a>
+      </div></div>
+
+      <div class="ditem"><div class="ddot dd8"><strong>24</strong><span>LUG</span></div>
+      <div class="dcard"><div class="dhead"><h3>Giorno 8 — Partenza verso Bologna</h3><div class="dtags"><span class="dtag dv">✈️ Rientro</span></div></div>
+      <p>Check-out mattutino (solitamente entro le 11:00–12:00). Se il volo è pomeridiano, lasciate i bagagli all'hotel e fate una dernière colazione con calma. Poi in auto verso l'aeroporto: fai il pieno di carburante (stazioni di servizio a pochi km da PVK), restituisci l'auto e imbarcati. A presto Lefkada — ci si torna sempre.</p>
+      <div class="dsub"><h4>Checklist partenza</h4><ul><li>Check-out e chiavi riconsegnate</li><li>Auto restituita con serbatoio pieno + ricevuta</li><li>Carta d'imbarco sull'app Ryanair</li><li>Documenti in tasca, non in valigia</li><li>Souvenir nel bagaglio a mano (liquidi: max 100ml)</li></ul></div>
+      </div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SPIAGGE -->
+<section class="sec bsec" id="spiagge">
+  <div class="wrap">
+    <div class="sh"><span class="ey" style="color:var(--sky)">Il mare di Lefkada</span><h2>Le spiagge più belle</h2><p>Alcune delle spiagge più straordinarie d'Europa — con foto, indicazioni pratiche e link a Google Maps.</p></div>
+    <div class="bgrid">
+
+      <div class="bcard">
+        <div class="bphoto"><img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Porto Katsiki"><div class="fallback" style="background:linear-gradient(135deg,#bae6fd,#38bdf8)">🏖️</div><div class="bstars">★★★★★</div></div>
+        <div class="bbody"><h3>Porto Katsiki</h3><div class="bloc">📍 Costa ovest-sud · 40 km da Lefkada città</div>
+        <p>Considerata da molti la spiaggia più bella d'Europa. Sabbia bianchissima tra scogliere calcaree a picco, acqua di un azzurro impossibile. 110 gradini o taxi boat da Vasiliki. In luglio è affollata ma vale ogni sacrificio.</p>
+        <div class="bmeta"><span class="bm">Sabbia + ciottoli</span><span class="bm">Taxi boat</span><span class="bm">Bar in spiaggia</span><span class="bm">Ombrelloni a pag.</span></div>
+        <div class="blinks"><a class="bl2 blm" href="https://www.google.com/maps/search/?api=1&query=Porto+Katsiki+Lefkada+Greece" target="_blank">📍 Google Maps</a><a class="bl2 blv" href="https://www.youtube.com/results?search_query=porto+katsiki+lefkada" target="_blank">▶️ Video</a></div></div>
+      </div>
+
+      <div class="bcard">
+        <div class="bphoto"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Egremni"><div class="fallback" style="background:linear-gradient(135deg,#99f6e4,#14b8a6)">🌊</div><div class="bstars">★★★★★</div></div>
+        <div class="bbody"><h3>Egremni</h3><div class="bloc">📍 Costa ovest · 38 km da Lefkada città</div>
+        <p>Lunga spiaggia selvaggia (~2 km) inaccessibile via terra dal 2015 (terremoto). Solo in barca da Vasiliki. Acque profonde verde scuro — paradiso per snorkeling e apnea. Meno folla di Porto Katsiki.</p>
+        <div class="bmeta"><span class="bm">Ciottoli</span><span class="bm">Solo in barca</span><span class="bm">Selvaggia</span><span class="bm">Snorkeling</span></div>
+        <div class="blinks"><a class="bl2 blm" href="https://www.google.com/maps/search/?api=1&query=Egremni+beach+Lefkada+Greece" target="_blank">📍 Google Maps</a><a class="bl2 blv" href="https://www.youtube.com/results?search_query=egremni+beach+lefkada" target="_blank">▶️ Video</a></div></div>
+      </div>
+
+      <div class="bcard">
+        <div class="bphoto"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Kathisma"><div class="fallback" style="background:linear-gradient(135deg,#c7d2fe,#6366f1)">🌀</div><div class="bstars">★★★★☆</div></div>
+        <div class="bbody"><h3>Kathisma</h3><div class="bloc">📍 Costa nord-ovest · 14 km da Lefkada città</div>
+        <p>Lunga spiaggia sabbiosa facilmente raggiungibile in auto. Beach bar, lettini e ombrelloni. La mattina è calma e piatta — ideale per chi ama il mare tranquillo. Il pomeriggio arriva il vento (ottimo kitesurf).</p>
+        <div class="bmeta"><span class="bm">Sabbia fine</span><span class="bm">Lettini</span><span class="bm">Beach bar</span><span class="bm">Parcheggio vicino</span></div>
+        <div class="blinks"><a class="bl2 blm" href="https://www.google.com/maps/search/?api=1&query=Kathisma+beach+Lefkada+Greece" target="_blank">📍 Google Maps</a><a class="bl2 blv" href="https://www.youtube.com/results?search_query=kathisma+beach+lefkada" target="_blank">▶️ Video</a></div></div>
+      </div>
+
+      <div class="bcard">
+        <div class="bphoto"><img src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Agios Nikitas"><div class="fallback" style="background:linear-gradient(135deg,#fde68a,#fb923c)">🌅</div><div class="bstars">★★★★☆</div></div>
+        <div class="bbody"><h3>Agios Nikitas</h3><div class="bloc">📍 Costa nord-ovest · 12 km da Lefkada città</div>
+        <p>Il borgo più pittoresco della costa ovest con piccola spiaggia ciottolosa protetta da colline verdeggianti. Taverne ombreggiate, caiques colorati, atmosfera autentica. Ideale per una mattinata tranquilla.</p>
+        <div class="bmeta"><span class="bm">Ciottoli</span><span class="bm">Borgo autentico</span><span class="bm">Taverne sul mare</span><span class="bm">Romantica</span></div>
+        <div class="blinks"><a class="bl2 blm" href="https://www.google.com/maps/search/?api=1&query=Agios+Nikitas+beach+Lefkada+Greece" target="_blank">📍 Google Maps</a><a class="bl2 blv" href="https://www.youtube.com/results?search_query=agios+nikitas+lefkada" target="_blank">▶️ Video</a></div></div>
+      </div>
+
+      <div class="bcard">
+        <div class="bphoto"><img src="https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Poros"><div class="fallback" style="background:linear-gradient(135deg,#bbf7d0,#22c55e)">🐠</div><div class="bstars">★★★★☆</div></div>
+        <div class="bbody"><h3>Poros / Mikros Gialos</h3><div class="bloc">📍 Costa est · 30 km da Lefkada città</div>
+        <p>La più bella della costa orientale: sabbia fine, fondale trasparente (visibilità 5–6 m), mare piatto e protetto dal vento. Perfetta per snorkeling. Meno affollata di quelle ovest — si trova pace anche in luglio.</p>
+        <div class="bmeta"><span class="bm">Sabbia</span><span class="bm">Mare piatto</span><span class="bm">Snorkeling</span><span class="bm">Poco affollata</span></div>
+        <div class="blinks"><a class="bl2 blm" href="https://www.google.com/maps/search/?api=1&query=Mikros+Gialos+Poros+Lefkada+Greece" target="_blank">📍 Google Maps</a><a class="bl2 blv" href="https://www.youtube.com/results?search_query=mikros+gialos+lefkada" target="_blank">▶️ Video</a></div></div>
+      </div>
+
+      <div class="bcard">
+        <div class="bphoto"><img src="https://images.unsplash.com/photo-1597466599360-3b9775841aec?w=700&h=420&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Agios Ioannis Milos"><div class="fallback" style="background:linear-gradient(135deg,#fecaca,#f43f5e)">💨</div><div class="bstars">★★★★☆</div></div>
+        <div class="bbody"><h3>Agios Ioannis (Milos)</h3><div class="bloc">📍 Costa nord-ovest · 3 km da Lefkada città</div>
+        <p>La spiaggia dei mulini a vento: tre antichi mulini bianchi la rendono iconica. Vicinissima alla città. Il vento termico pomeridiano porta i kitesurfisti — uno spettacolo coloratissimo da non perdere.</p>
+        <div class="bmeta"><span class="bm">Sabbia e ghiaia</span><span class="bm">Mulini a vento</span><span class="bm">Kitesurf</span><span class="bm">Vicina alla città</span></div>
+        <div class="blinks"><a class="bl2 blm" href="https://www.google.com/maps/search/?api=1&query=Agios+Ioannis+beach+Lefkada+Greece" target="_blank">📍 Google Maps</a><a class="bl2 blv" href="https://www.youtube.com/results?search_query=agios+ioannis+milos+kitesurf+lefkada" target="_blank">▶️ Video</a></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ESCURSIONI -->
+<section class="sec exsec" id="escursioni">
+  <div class="wrap">
+    <div class="sh"><span class="ey">Cosa fare</span><h2>Escursioni e attività</h2><p>Oltre alle spiagge, esperienze indimenticabili. Tutte prenotabili con cancellazione gratuita.</p></div>
+    <div class="exgrid">
+
+      <div class="excard">
+        <div class="exphoto"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=700&h=310&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Meganisi barca"><div class="fallback" style="background:linear-gradient(135deg,#b2f0e8,#38bdf8)">⛵</div></div>
+        <div class="exbody"><h3>Gita in barca a Meganisi</h3><div class="exmeta"><span>📍 Da Nidri</span><span>⏱️ Giornata intera</span><span>💰 ~€40–60/pers</span></div>
+        <p>Caicco verso Meganisi: acque smeraldo, spiagge deserte, villaggio di Spartohori tra le bougainvillee. Inclusa la Grotta di Papanikolis accessibile solo dal mare.</p>
+        <ul><li>Prenota a Nidri il giorno prima o online</li><li>Porta snorkel, crema solare e cappello</li><li>Pranzo a bordo spesso incluso</li></ul>
+        <a class="exlink" href="https://www.getyourguide.it/nidri-l97888/" target="_blank">Prenota su GetYourGuide →</a></div>
+      </div>
+
+      <div class="excard">
+        <div class="exphoto"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&h=310&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Cascate Dimosari"><div class="fallback" style="background:linear-gradient(135deg,#bbf7d0,#22c55e)">🌊</div></div>
+        <div class="exbody"><h3>Cascate di Dimosari</h3><div class="exmeta"><span>📍 Vicino Nidri</span><span>⏱️ 2–3 ore</span><span>💰 Gratis</span></div>
+        <p>Sentiero di 15 min verso cascate di 15 m con pozze naturali dove fare il bagno. Acqua gelida anche in luglio — sollievo dal caldo garantito.</p>
+        <ul><li>Scarpe con suola — sentiero scivoloso vicino all'acqua</li><li>Meglio la mattina presto, meno folla</li><li>Parcheggio gratuito all'inizio del sentiero</li></ul>
+        <a class="exlink" href="https://www.google.com/maps/search/?api=1&query=Dimosari+Waterfall+Nidri+Lefkada" target="_blank">📍 Google Maps →</a></div>
+      </div>
+
+      <div class="excard">
+        <div class="exphoto"><img src="https://images.unsplash.com/photo-1484291470158-b8f8d608850d?w=700&h=310&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Snorkeling"><div class="fallback" style="background:linear-gradient(135deg,#e0f2fe,#0ea5e9)">🤿</div></div>
+        <div class="exbody"><h3>Snorkeling e immersioni</h3><div class="exmeta"><span>📍 Varie spiagge</span><span>⏱️ A piacere</span><span>💰 da €0</span></div>
+        <p>Acque ioniche tra le più limpide del Mediterraneo. Costa est ideale (mare piatto). Centri diving a Nidri e Vasiliki per immersioni con bombole.</p>
+        <ul><li>Migliori spot snorkeling: Poros, Sivota, Egremni</li><li>Porta maschera e boccaglio da casa</li><li>Immersioni guidate: ~€40–60 nei centri diving</li></ul>
+        <a class="exlink" href="https://www.getyourguide.it/lefkada-l89339/sport-acquatici-tc53/" target="_blank">Sport acquatici su GetYourGuide →</a></div>
+      </div>
+
+      <div class="excard">
+        <div class="exphoto"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&h=310&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Windsurf"><div class="fallback" style="background:linear-gradient(135deg,#fde68a,#fb923c)">🏄</div></div>
+        <div class="exbody"><h3>Windsurf e Kitesurf</h3><div class="exmeta"><span>📍 Vasiliki / Agios Ioannis</span><span>⏱️ Giornata</span><span>💰 €30–80/gg</span></div>
+        <p>Vasiliki è la capitale europea del windsurf grazie al vento termico "Eric" pomeridiano. Agios Ioannis è il paradiso del kitesurf. Corsi per tutti i livelli.</p>
+        <ul><li>Corsi windsurf: ~€30–50/ora con istruttore</li><li>La mattina è calma — ideale per principianti</li><li>Dalle 14:00 arriva il vento forte per esperti</li></ul>
+        <div class="extip">💡 Anche solo guardare i pro a Vasiliki volare sull'acqua vale la visita.</div></div>
+      </div>
+
+      <div class="excard">
+        <div class="exphoto"><img src="https://images.unsplash.com/photo-1626510994556-5f4a9f7bbf33?w=700&h=310&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Kayak"><div class="fallback" style="background:linear-gradient(135deg,#ede9fe,#a78bfa)">🛶</div></div>
+        <div class="exbody"><h3>Kayak costiero</h3><div class="exmeta"><span>📍 Varie basi</span><span>⏱️ Mezza giornata</span><span>💰 €15–25/ora</span></div>
+        <p>In kayak si raggiungono calette nascoste e grotte inaccessibili a piedi. Tour guidati da Nidri verso le isole. Nessuna esperienza richiesta per mare calmo.</p>
+        <ul><li>Meglio la mattina — vento calmo, luce perfetta</li><li>Tour guidati o noleggio libero</li><li>Giro intorno ai promontori di Nidri: grotte da attraversare a remi</li></ul>
+        <a class="exlink" href="https://www.getyourguide.it/lefkada-l89339/canoe-e-kayak-tc42/" target="_blank">Kayak su GetYourGuide →</a></div>
+      </div>
+
+      <div class="excard">
+        <div class="exphoto"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&h=310&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Trekking montagna"><div class="fallback" style="background:linear-gradient(135deg,#fef3c7,#f59e0b)">🌄</div></div>
+        <div class="exbody"><h3>Trekking nell'entroterra</h3><div class="exmeta"><span>📍 Karia → Eglouvi</span><span>⏱️ 2–5 ore</span><span>💰 Gratis</span></div>
+        <p>Oliveti, vigneti, villaggi di pietra e panorami mozzafiato. Il percorso Karia–Eglouvi al tramonto è uno dei momenti più romantici che Lefkada possa offrire.</p>
+        <ul><li>Scarpe robuste e acqua abbondante</li><li>Evita le ore centrali — fa molto caldo</li><li>Google Maps funziona anche fuori strada</li></ul>
+        <div class="extip">💡 Tramonto sui terrazzamenti di Eglouvi — poesia pura.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CUCINA -->
+<section class="sec cucsec" id="cucina">
+  <div class="wrap">
+    <div class="sh"><span class="ey" style="color:#b45309">A tavola</span><h2>La cucina greca da assaggiare</h2><p>Ingredienti freschi, sapori intensi, porzioni abbondanti. Questi i piatti e le bevande da non saltare.</p></div>
+    <div class="fgrid">
+      <div class="fcard"><div class="fphoto"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=220&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Insalata greca"><div class="fallback" style="background:linear-gradient(135deg,#dcfce7,#22c55e)">🥗</div></div><div class="fbody"><h3>Insalata Greca</h3><p>Pomodoro, cetriolo, olive Kalamata e un blocco di feta fresca. Senza lattuga — divina.</p></div></div>
+      <div class="fcard"><div class="fphoto"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=220&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Polipo"><div class="fallback" style="background:linear-gradient(135deg,#fee2e2,#f97316)">🐙</div></div><div class="fbody"><h3>Polipo alla griglia</h3><p>Essiccato al sole e grigliato lentamente. Il piatto simbolo del Mediterraneo greco.</p></div></div>
+      <div class="fcard"><div class="fphoto"><img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&h=220&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Souvlaki"><div class="fallback" style="background:linear-gradient(135deg,#fef3c7,#f59e0b)">🥩</div></div><div class="fbody"><h3>Souvlaki / Gyros</h3><p>Spiedini di carne con pita e tzatziki. Il cibo di strada per eccellenza.</p></div></div>
+      <div class="fcard"><div class="fphoto"><div class="fallback" style="background:linear-gradient(135deg,#e0f2fe,#0ea5e9)">🫙</div></div><div class="fbody"><h3>Tzatziki</h3><p>Yogurt greco denso con cetriolo, aglio e menta. Con la pita è irresistibile.</p></div></div>
+      <div class="fcard"><div class="fphoto"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=220&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Moussaka"><div class="fallback" style="background:linear-gradient(135deg,#fde68a,#b45309)">🍆</div></div><div class="fbody"><h3>Moussaka</h3><p>Melanzane, carne trita speziata e besciamella gratinata. Piatto sostanzioso.</p></div></div>
+      <div class="fcard"><div class="fphoto"><div class="fallback" style="background:linear-gradient(135deg,#dcfce7,#16a34a)">🍇</div></div><div class="fbody"><h3>Dolmades</h3><p>Foglie di vite ripiene di riso aromatizzato. Leggeri e prelibati come antipasto.</p></div></div>
+      <div class="fcard"><div class="fphoto"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=220&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Pesce"><div class="fallback" style="background:linear-gradient(135deg,#bae6fd,#0284c7)">🐟</div></div><div class="fbody"><h3>Pesce fresco del giorno</h3><p>Sceglilo dalla vetrina: spigole, orate, ricciole. Sempre freschissimo.</p></div></div>
+      <div class="fcard"><div class="fphoto"><div class="fallback" style="background:linear-gradient(135deg,#fef3c7,#eab308)">🍯</div></div><div class="fbody"><h3>Miele di timo greco</h3><p>Tra i migliori del mondo. Compralo nei villaggi di montagna come souvenir.</p></div></div>
+      <div class="fcard"><div class="fphoto"><div class="fallback" style="background:linear-gradient(135deg,#e0e7ff,#6366f1)">🥂</div></div><div class="fbody"><h3>Ouzo</h3><p>Anice lattiginoso con ghiaccio. Un goccino al tramonto e la magia è completa.</p></div></div>
+      <div class="fcard"><div class="fphoto"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&h=220&fit=crop&q=80" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Frappé"><div class="fallback" style="background:linear-gradient(135deg,#fef3c7,#92400e)">☕</div></div><div class="fbody"><h3>Frappé greco</h3><p>Caffè solubile frullato con ghiaccio e latte. La bevanda simbolo dell'estate greca.</p></div></div>
+      <div class="fcard"><div class="fphoto"><div class="fallback" style="background:linear-gradient(135deg,#fde68a,#f59e0b)">🍋</div></div><div class="fbody"><h3>Vino bianco greco</h3><p>Assyrtiko (secco) o Moschofilero (aromatico). Perfetti con il pesce.</p></div></div>
+      <div class="fcard"><div class="fphoto"><div class="fallback" style="background:linear-gradient(135deg,#bbf7d0,#15803d)">🥐</div></div><div class="fbody"><h3>Spanakopita</h3><p>Pasta fillo con spinaci e feta. Spuntino perfetto in spiaggia o a colazione.</p></div></div>
+    </div>
+    <div style="background:#fffbf0;border:1.5px solid #fde68a;border-radius:14px;padding:1.1rem 1.4rem;margin-top:1.8rem;font-size:.88rem;color:#374151;line-height:1.7"><strong style="color:#92400e">🍽️ Abitudini greche:</strong> Pranzo 13:30–15:30. Cena non prima delle 21:00 (meglio 21:30). Le taverne migliori sono lontane dal lungomare principale — seguire i locali. Il <em>meze</em> è il modo giusto: tanti piattini da dividere invece di primo e secondo.</div>
+  </div>
+</section>
+
+<!-- PRATICI -->
+<section class="sec pratsec" id="pratici">
+  <div class="wrap">
+    <div class="sh"><span class="ey" style="color:var(--sky)">Vademecum</span><h2>Consigli pratici</h2><p>Tutto quello che è utile sapere prima e durante la vacanza.</p></div>
+    <div class="pratgrid">
+      <div class="pratcard"><div class="ico">🌡️</div><h3>Clima a luglio</h3><p>28–36°C di giorno, zero pioggia. <span class="thl">Vento ionico pomeridiano</span> rinfresca, specie sulla costa ovest. Serate ~22°C. <a href="https://www.meteoblue.com/it/tempo/settimana/lefkada_grecia" target="_blank">Meteo Lefkada →</a></p></div>
+      <div class="pratcard"><div class="ico">💳</div><h3>Pagamenti e contanti</h3><ul><li>Taverne e negozi grandi: carte accettate</li><li>Ombrelloni, taxi boat, parcheggi: <span class="thl">solo contanti</span></li><li>Porta sempre €50–100 in contanti</li><li>ATM in Lefkada città, Nidri, Vasiliki</li><li>Commissioni ATM: ~€2–3</li></ul></div>
+      <div class="pratcard"><div class="ico">☀️</div><h3>Sole e protezione</h3><ul><li>Crema solare <span class="thl">SPF 50+</span> — il sole ionico è potente</li><li>Riapplica ogni 2h e dopo ogni bagno</li><li>Cappello a tesa larga obbligatorio</li><li>Evita il sole diretto 12:00–15:00</li><li>Porta crema da casa: in Grecia costa il doppio</li></ul></div>
+      <div class="pratcard"><div class="ico">💊</div><h3>Farmacia e salute</h3><ul><li>Farmacia in Lefkada città, Nidri, Vasiliki</li><li>Porta antidolorifici, antidiarroici, antiacidi</li><li>Antistaminico per insetti (zone verdi)</li><li>Doposole lenitivo — fondamentale!</li><li>Bevi 2–3 litri d'acqua al giorno</li></ul></div>
+      <div class="pratcard"><div class="ico">📱</div><h3>App utili</h3><ul><li>Ryanair (carta d'imbarco)</li><li>Google Maps offline Lefkada</li><li>Maps.me per sentieri off-road</li><li><a href="https://www.getyourguide.it/lefkada-l89339/" target="_blank">GetYourGuide →</a></li><li>Google Translate (greco offline)</li><li><a href="https://www.meteoblue.com/it/tempo/settimana/lefkada_grecia" target="_blank">Meteoblue →</a></li></ul></div>
+      <div class="pratcard"><div class="ico">🗣️</div><h3>Parole in greco utili</h3><ul><li><strong>Kalimera</strong> — Buongiorno</li><li><strong>Kalispera</strong> — Buonasera</li><li><strong>Efcharistó</strong> — Grazie</li><li><strong>Parakaló</strong> — Prego / Per favore</li><li><strong>Néro</strong> — Acqua</li><li><strong>Logariasmo parakaló</strong> — Il conto, prego</li></ul></div>
+      <div class="pratcard"><div class="ico">🚿</div><h3>Attrezzatura spiaggia</h3><ul><li>Telo da mare grande (spiagge ciottolate)</li><li>Scarpe da scoglio per fondali rocciosi</li><li>Maschera e boccaglio da casa</li><li>Borsa termica per bibite fresche</li><li>Cover impermeabile per il telefono</li><li>Powerbank caricabatterie</li></ul></div>
+      <div class="pratcard"><div class="ico">🛍️</div><h3>Souvenir da portare</h3><ul><li>Olio extravergine d'oliva greco (2 bottiglie)</li><li>Miele di timo (il migliore del mondo)</li><li>Lenticchie DOP di Eglouvi</li><li>Ceramiche artigianali</li><li>Olive Kalamata sott'olio sfuse</li><li>Ouzo 700 ml: ~€8–12</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="sec chksec" id="checklist">
+  <div class="wrap">
+    <div class="sh"><span class="ey">Prima di partire</span><h2>Checklist completa</h2><p>Clicca su ogni voce per spuntarla!</p></div>
+    <div class="clgrid">
+      <div class="clcard"><h3>📋 Documenti</h3><ul>
+        <li>Carta d'identità o passaporto valido</li><li>Patente di guida originale</li>
+        <li>Carta di credito (per autonoleggio)</li><li>Tessera sanitaria europea (TEAM)</li>
+        <li>Voucher hotel — TARIFFA RIMBORSABILE</li><li>Voucher auto — CON CANCELLAZIONE GRATUITA</li>
+        <li>Carta d'imbarco Ryanair (app)</li><li>Polizza assicurativa stampata</li>
+      </ul></div>
+      <div class="clcard"><h3>👙 Abbigliamento</h3><ul>
+        <li>Costumi da bagno (almeno 2 a testa)</li><li>Teli da mare</li>
+        <li>Cappello a tesa larga</li><li>Occhiali da sole (UV 400)</li>
+        <li>Vestiti leggeri da sera</li><li>Scarpe comode da passeggio</li>
+        <li>Scarpe da scoglio / mare</li><li>Felpa leggera (sera o montagna)</li>
+        <li>Abbigliamento consono per monasteri</li>
+      </ul></div>
+      <div class="clcard"><h3>🧴 Farmacia</h3><ul>
+        <li>Crema solare SPF 50+ (tanta!)</li><li>Doposole lenitivo</li>
+        <li>Antidolorifici (paracetamolo)</li><li>Antistaminico</li>
+        <li>Antidiarroico</li><li>Cerotti assortiti</li>
+        <li>Repellente per insetti</li><li>Kit igiene personale</li>
+      </ul></div>
+      <div class="clcard"><h3>🎒 Borsa spiaggia</h3><ul>
+        <li>Borsa termica / borsello frigo</li><li>Maschera e boccaglio snorkeling</li>
+        <li>Powerbank caricabatterie</li><li>Cover impermeabile smartphone</li>
+        <li>Libro o e-reader</li><li>€ contanti (ombrelloni, taxi boat)</li>
+        <li>Borraccia ricaricabile</li>
+      </ul></div>
+      <div class="clcard"><h3>✅ Prenotazioni</h3><ul>
+        <li>Volo Ryanair BLQ→PVK (17 luglio)</li><li>Volo Ryanair PVK→BLQ (24 luglio)</li>
+        <li>Hotel — tariffa RIMBORSABILE ✓</li><li>Auto — cancellazione GRATUITA ✓</li>
+        <li>Polizza assicurativa annullamento ✓</li><li>Check-in online Ryanair (24h prima)</li>
+      </ul></div>
+      <div class="clcard"><h3>📱 App</h3><ul>
+        <li>Ryanair</li><li>Google Maps (mappa offline!)</li>
+        <li>Maps.me (offline)</li><li>App banca</li>
+        <li>GetYourGuide</li><li>Meteoblue</li>
+        <li>Google Translate (greco offline)</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- COSTI -->
+<section class="sec" id="costi" style="background:#f8fafc">
+  <div class="wrap">
+    <div class="sh"><span class="ey" style="color:var(--sky)">Il portafoglio</span><h2>Stima dei costi — 3 scenari</h2><p>Quanto costa davvero questa vacanza? Tre ipotesi complete dalla partenza al rientro, per 2 persone, 7 notti.</p></div>
+    <p class="cost-intro">Le stime includono tutto: volo, hotel, auto, carburante, cibo, escursioni, assicurazione e piccole spese. I prezzi di luglio possono variare — prenota in anticipo per i prezzi migliori.</p>
+    <div class="scenarios">
+
+      <!-- SCENARIO BASE -->
+      <div class="scenario">
+        <div class="sc-head sblu">
+          <h3>🎒 Scenario Base</h3>
+          <span class="tag">Thomais Boutique Hotel · Essenziale</span>
+          <span class="total">~€2.300</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-row"><div class="sc-label">✈️ Voli A/R (x2)<span class="sc-note">Ryanair BLQ–PVK, bagagli a mano</span></div><div class="sc-val">€240</div></div>
+          <div class="sc-row"><div class="sc-label">🧳 Bagagli stiva (x2, x2 tratte)<span class="sc-note">~€25 a bagaglio andata+ritorno</span></div><div class="sc-val">€100</div></div>
+          <div class="sc-row"><div class="sc-label">🏨 Hotel 7 notti (Thomais)<span class="sc-note">~€100/notte, tariffa flessibile</span></div><div class="sc-val">€700</div></div>
+          <div class="sc-row"><div class="sc-label">🚗 Auto a noleggio 7 gg<span class="sc-note">Compatta economy + cancellazione gratis</span></div><div class="sc-val">€200</div></div>
+          <div class="sc-row"><div class="sc-label">⛽ Carburante<span class="sc-note">~€12/giorno stima media</span></div><div class="sc-val">€80</div></div>
+          <div class="sc-row"><div class="sc-label">🍽️ Cibo e cene 7 giorni<span class="sc-note">~€45/giorno coppia (taverne + colazione)</span></div><div class="sc-val">€315</div></div>
+          <div class="sc-row"><div class="sc-label">⛵ Gita in barca Meganisi<span class="sc-note">~€50/pers x 2, pranzo incluso</span></div><div class="sc-val">€100</div></div>
+          <div class="sc-row"><div class="sc-label">🏖️ Ombrelloni, taxi boat, ingressi<span class="sc-note">Porto Katsiki, ingressi musei, ecc.</span></div><div class="sc-val">€100</div></div>
+          <div class="sc-row"><div class="sc-label">🛡️ Assicurazione annullamento<span class="sc-note">Heymondo o Columbus coppia</span></div><div class="sc-val">€55</div></div>
+          <div class="sc-row"><div class="sc-label">🛍️ Souvenir e shopping<span class="sc-note">Stima media</span></div><div class="sc-val">€80</div></div>
+          <div class="sc-row" style="margin-top:.5rem"><div class="sc-label" style="font-weight:800">TOTALE STIMATO</div><div class="sc-val tot">~€1.970</div></div>
+          <div class="sc-row"><div class="sc-label" style="font-size:.78rem;color:var(--muted)">Con imprevisti e piccole spese extra</div><div class="sc-val" style="font-size:.82rem;color:#374151">~€2.300</div></div>
+        </div>
+      </div>
+
+      <!-- SCENARIO COMFORT -->
+      <div class="scenario">
+        <div class="sc-head sgrn">
+          <h3>🌿 Scenario Comfort</h3>
+          <span class="tag">Serenity Boutique · Romantico</span>
+          <span class="total">~€2.800</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-row"><div class="sc-label">✈️ Voli A/R (x2)<span class="sc-note">Ryanair BLQ–PVK</span></div><div class="sc-val">€280</div></div>
+          <div class="sc-row"><div class="sc-label">🧳 Bagagli stiva (x2, x2 tratte)</div><div class="sc-val">€100</div></div>
+          <div class="sc-row"><div class="sc-label">🏨 Hotel 7 notti (Serenity Suites)<span class="sc-note">~€130/notte, tariffa flessibile</span></div><div class="sc-val">€910</div></div>
+          <div class="sc-row"><div class="sc-label">🚗 Auto a noleggio 7 gg<span class="sc-note">Compatta + cancellazione gratuita</span></div><div class="sc-val">€220</div></div>
+          <div class="sc-row"><div class="sc-label">⛽ Carburante<span class="sc-note">Più km dalla costa ovest</span></div><div class="sc-val">€90</div></div>
+          <div class="sc-row"><div class="sc-label">🍽️ Cibo e cene 7 giorni<span class="sc-note">~€55/giorno (qualità media-alta)</span></div><div class="sc-val">€385</div></div>
+          <div class="sc-row"><div class="sc-label">⛵ Gita Meganisi + kayak<span class="sc-note">Barca + mezza giornata kayak</span></div><div class="sc-val">€160</div></div>
+          <div class="sc-row"><div class="sc-label">🏖️ Ombrelloni, taxi boat, ingressi</div><div class="sc-val">€120</div></div>
+          <div class="sc-row"><div class="sc-label">🛡️ Assicurazione annullamento<span class="sc-note">Columbus ABC coppia</span></div><div class="sc-val">€65</div></div>
+          <div class="sc-row"><div class="sc-label">🛍️ Souvenir e shopping</div><div class="sc-val">€100</div></div>
+          <div class="sc-row" style="margin-top:.5rem"><div class="sc-label" style="font-weight:800">TOTALE STIMATO</div><div class="sc-val tot">~€2.430</div></div>
+          <div class="sc-row"><div class="sc-label" style="font-size:.78rem;color:var(--muted)">Con imprevisti e piccole spese extra</div><div class="sc-val" style="font-size:.82rem;color:#374151">~€2.800</div></div>
+        </div>
+      </div>
+
+      <!-- SCENARIO LUSSO -->
+      <div class="scenario">
+        <div class="sc-head spup">
+          <h3>✨ Scenario Luxury</h3>
+          <span class="tag">Porto Galini 5★ · Premium</span>
+          <span class="total">~€4.500</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-row"><div class="sc-label">✈️ Voli A/R (x2)<span class="sc-note">Ryanair BLQ–PVK, posti preferenziali</span></div><div class="sc-val">€320</div></div>
+          <div class="sc-row"><div class="sc-label">🧳 Bagagli stiva (x2, x2 tratte)</div><div class="sc-val">€120</div></div>
+          <div class="sc-row"><div class="sc-label">🏨 Hotel 7 notti (Porto Galini 5★)<span class="sc-note">~€260/notte, tariffa flessibile</span></div><div class="sc-val">€1.820</div></div>
+          <div class="sc-row"><div class="sc-label">🚗 Auto a noleggio 7 gg<span class="sc-note">Berlina comfort + cancellazione gratis</span></div><div class="sc-val">€280</div></div>
+          <div class="sc-row"><div class="sc-label">⛽ Carburante</div><div class="sc-val">€90</div></div>
+          <div class="sc-row"><div class="sc-label">🍽️ Cibo e cene 7 giorni<span class="sc-note">~€70/giorno (ristoranti e taverne premium)</span></div><div class="sc-val">€490</div></div>
+          <div class="sc-row"><div class="sc-label">⛵ Barca privata + escursioni<span class="sc-note">Gommone privato Nidri + snorkeling guidato</span></div><div class="sc-val">€250</div></div>
+          <div class="sc-row"><div class="sc-label">🏖️ Ombrelloni, taxi boat, ingressi<span class="sc-note">Spiaggia privata inclusa nell'hotel</span></div><div class="sc-val">€80</div></div>
+          <div class="sc-row"><div class="sc-label">🛡️ Assicurazione annullamento<span class="sc-note">Allianz Travel Cancel coppia</span></div><div class="sc-val">€70</div></div>
+          <div class="sc-row"><div class="sc-label">🛍️ Souvenir e shopping</div><div class="sc-val">€150</div></div>
+          <div class="sc-row" style="margin-top:.5rem"><div class="sc-label" style="font-weight:800">TOTALE STIMATO</div><div class="sc-val tot">~€3.670</div></div>
+          <div class="sc-row"><div class="sc-label" style="font-size:.78rem;color:var(--muted)">Con imprevisti e piccole spese extra</div><div class="sc-val" style="font-size:.82rem;color:#374151">~€4.500</div></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="cost-notes">
+      <h4>📌 Note importanti sulle stime</h4>
+      <ul>
+        <li>I prezzi dei voli Ryanair variano molto — prenota subito, luglio è alta stagione</li>
+        <li>I prezzi hotel in luglio a Lefkada sono tra i più alti dell'anno; le tariffe rimborsabili costano il 10–15% in più di quelle non rimborsabili</li>
+        <li>Il cibo in Grecia è relativamente economico: una cena con vino in taverna per 2 persone raramente supera €40–50</li>
+        <li>I taxi boat e gli ombrelloni si pagano solo in contanti — tenete sempre €50–100 con voi</li>
+        <li>L'assicurazione annullamento copre tipicamente il 90–100% delle spese non rimborsabili in caso di malattia familiare documentata</li>
+        <li>Per il Katouna Suites, la stima si colloca tra Comfort e Luxury: ~€200/notte → totale ~€3.700</li>
+        <li>Le stime non includono i costi di parcheggio all'aeroporto di Bologna (se necessario: ~€70–90 per 8 giorni)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- LINKS -->
+<section class="sec lnksec" id="links">
+  <div class="wrap">
+    <div class="sh"><span class="ey" style="color:var(--sky)">Risorse online</span><h2>Link utili</h2><p>Tutti i siti che vi serviranno per organizzare, prenotare e prepararvi al meglio.</p></div>
+    <div class="lnkgrid">
+      <div class="lnkcard"><div class="ico">✈️</div><h3>Voli Ryanair BLQ→PVK</h3><p>Diretto da Bologna a Preveza — l'unico</p><a href="https://www.ryanair.com/it/it/voli-economici/bologna/preveza" target="_blank">Vai a Ryanair →</a></div>
+      <div class="lnkcard"><div class="ico">🏨</div><h3>Hotel su Booking.com</h3><p>Filtra per "Cancellazione gratuita"</p><a href="https://www.booking.com/region/gr/lefkada.it.html" target="_blank">Cerca hotel →</a></div>
+      <div class="lnkcard"><div class="ico">🚗</div><h3>Noleggio auto Preveza</h3><p>Confronto prezzi con cancellazione gratuita</p><a href="https://www.discovercars.com/it/greece/preveza/pvk" target="_blank">Confronta →</a></div>
+      <div class="lnkcard"><div class="ico">🔵</div><h3>Allianz Travel Cancel</h3><p>Polizza annullamento per malattia familiare</p><a href="https://www.allianz-assicurazioneviaggio.it/assicurazione-viaggi/travel-cancel.html" target="_blank">Preventivo →</a></div>
+      <div class="lnkcard"><div class="ico">🟢</div><h3>Heymondo Assicurazione</h3><p>Copertura medica illimitata + annullamento</p><a href="https://heymondo.it/assicurazione-viaggio/" target="_blank">Preventivo →</a></div>
+      <div class="lnkcard"><div class="ico">⚖️</div><h3>Segugio — confronta polizze</h3><p>Oltre 10 assicurazioni di viaggio a confronto</p><a href="https://assicurazioni.segugio.it/assicurazione-viaggio.html" target="_blank">Confronta →</a></div>
+      <div class="lnkcard"><div class="ico">⛵</div><h3>GetYourGuide Lefkada</h3><p>Escursioni con cancellazione gratuita</p><a href="https://www.getyourguide.it/lefkada-l89339/" target="_blank">Scopri attività →</a></div>
+      <div class="lnkcard"><div class="ico">💬</div><h3>TripAdvisor Lefkada</h3><p>Recensioni aggiornate di hotel e ristoranti</p><a href="https://www.tripadvisor.it/Tourism-g189460-Lefkada_Ionian_Islands-Vacations.html" target="_blank">Leggi recensioni →</a></div>
+      <div class="lnkcard"><div class="ico">🗺️</div><h3>Google Maps Lefkada</h3><p>Mappa completa — scarica offline prima di partire</p><a href="https://www.google.com/maps/search/?api=1&query=Lefkada+island+Greece" target="_blank">Apri Maps →</a></div>
+      <div class="lnkcard"><div class="ico">🌤️</div><h3>Meteo Lefkada</h3><p>Previsioni meteo aggiornate per l'isola</p><a href="https://www.meteoblue.com/it/tempo/settimana/lefkada_grecia" target="_blank">Vedi meteo →</a></div>
+      <div class="lnkcard"><div class="ico">📖</div><h3>Wikipedia Lefkada</h3><p>Storia, cultura e informazioni generali</p><a href="https://it.wikipedia.org/wiki/Leucade" target="_blank">Leggi →</a></div>
+      <div class="lnkcard"><div class="ico">🇬🇷</div><h3>Lonely Planet Lefkada</h3><p>Guida ufficiale con cosa vedere e consigli</p><a href="https://www.lonelyplanetitalia.it/articoli/mare-e-spiagge/cosa-vedere-a-lefkada-isole-della-grecia" target="_blank">Leggi guida →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="ftb">Fede &amp; Leo 💙</span>
+  Lefkada, Grecia · 17–24 Luglio 2025<br>
+  Buon viaggio! &nbsp;·&nbsp; Καλό ταξίδι! &nbsp;·&nbsp; ☀️🌊🍋
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// COUNTDOWN
+const tgt = new Date('2025-07-17T06:00:00');
+function tick(){
+  const d=tgt-new Date();
+  if(d<=0){['cdg','cdh','cdm','cds'].forEach(i=>document.getElementById(i).textContent='0');return}
+  document.getElementById('cdg').textContent=Math.floor(d/86400000);
+  document.getElementById('cdh').textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cdm').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cds').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+// CHECKLIST
+document.querySelectorAll('.clcard li').forEach(li=>li.addEventListener('click',()=>li.classList.toggle('done')));
+
+// MAPPA LEAFLET
+const map=L.map('map',{center:[38.72,20.65],zoom:11});
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:18}).addTo(map);
+
+function mk(col,em){
+  return L.divIcon({html:`<div style="background:${col};width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,.35)">${em}</div>`,className:'',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-20]});
+}
+
+function gm(q){return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;}
+
+const pts=[
+  // Spiagge
+  {ll:[38.537,20.497],col:'#0ea5e9',em:'🏖️',t:'Porto Katsiki',d:'La spiaggia più bella d\'Europa. Sabbia bianchissima tra scogliere a picco. Taxi boat da Vasiliki.',q:'Porto Katsiki Lefkada Greece'},
+  {ll:[38.561,20.497],col:'#0ea5e9',em:'🌊',t:'Egremni Beach',d:'Spiaggia selvaggia 2 km, accessibile solo in barca. Acque verde scuro, snorkeling perfetto.',q:'Egremni beach Lefkada Greece'},
+  {ll:[38.728,20.527],col:'#0ea5e9',em:'🌀',t:'Spiaggia Kathisma',d:'Lunga spiaggia sabbiosa con beach bar. Mattina calma, pomeriggio vento per kitesurf.',q:'Kathisma beach Lefkada Greece'},
+  {ll:[38.745,20.536],col:'#0ea5e9',em:'🌅',t:'Agios Nikitas (spiaggia)',d:'Ciottoli protetti da colline verdi. Taverne ombreggiate, borgo autentico.',q:'Agios Nikitas beach Lefkada Greece'},
+  {ll:[38.598,20.726],col:'#0ea5e9',em:'🐠',t:'Poros / Mikros Gialos',d:'Miglior spiaggia costa est. Sabbia, mare piatto, visibilità 5–6 m. Perfetta per snorkeling.',q:'Mikros Gialos Poros Lefkada Greece'},
+  {ll:[38.822,20.660],col:'#0ea5e9',em:'💨',t:'Agios Ioannis (Milos)',d:'La spiaggia dei mulini a vento. Kitesurf pomeridiano — spettacolo coloratissimo.',q:'Agios Ioannis Milos beach Lefkada Greece'},
+  // Escursioni / Natura
+  {ll:[38.624,20.733],col:'#06D6A0',em:'🌊',t:'Cascate di Dimosari',d:'Sentiero 15 min, cascata 15 m, pozze naturali dove fare il bagno. Acqua gelida!',q:'Dimosari Waterfall Nidri Lefkada Greece'},
+  {ll:[38.558,20.587],col:'#06D6A0',em:'⛵',t:'Vasiliki — taxi boat',d:'Porto da cui partono i taxi boat per Porto Katsiki ed Egremni. Ottima cena al ritorno.',q:'Vasiliki port Lefkada Greece'},
+  {ll:[38.655,20.693],col:'#06D6A0',em:'🛥️',t:'Nidri — gite in barca',d:'Porto principale per escursioni a Meganisi, Grotta Papanikolis e dintorni.',q:'Nidri Lefkada Greece port'},
+  {ll:[38.641,20.792],col:'#06D6A0',em:'🐚',t:'Isola di Meganisi',d:'Acque smeraldo, spiagge di ciottoli deserte e villaggio di Spartohori tra bougainvillee.',q:'Meganisi island Greece'},
+  {ll:[38.616,20.677],col:'#06D6A0',em:'⚓',t:'Sivota',d:'Porticciolo gioiello della costa est. Taverne di pesce sul molo, tramonto magico.',q:'Sivota Lefkada Greece'},
+  // Villaggi / Cultura
+  {ll:[38.833,20.706],col:'#f97316',em:'🏛️',t:'Lefkada città',d:'Capoluogo: casette colorate, Fortezza Agia Mavra, Monastero Faneromeni, lungomare.',q:'Lefkada Town Greece'},
+  {ll:[38.533,20.534],col:'#f97316',em:'🏠',t:'Agios Nikitas (borgo)',d:'Il borgo più pittoresco dell\'isola. Stradine strette, taverne, caiques colorati.',q:'Agios Nikitas village Lefkada Greece'},
+  {ll:[38.698,20.594],col:'#f97316',em:'🌿',t:'Eglouvi',d:'Villaggio montano a 700 m. Famoso per le lenticchie DOP. Tramonto sui terrazzamenti di olivi.',q:'Eglouvi village Lefkada Greece'},
+  {ll:[38.718,20.605],col:'#f97316',em:'🪡',t:'Karia',d:'Villaggio tradizionale con merletti di pizzo fatti a mano dalle donne del posto.',q:'Karia Lefkada Greece'},
+  {ll:[38.812,20.703],col:'#f97316',em:'🕌',t:'Fortezza Agia Mavra',d:'Castello veneziano del 1302. Ingresso ~€2–3. Vista sulla laguna con fenicotteri.',q:'Agia Mavra Castle Lefkada Greece'},
+  // Hotel
+  {ll:[38.673,20.720],col:'#a855f7',em:'🏨',t:'Thomais Boutique Hotel',d:'★★★★ Hotel di charme a Nikiana. Piscina, ristorante, organizza tour. La base ideale.',q:'Thomais Boutique Hotel Nikiana Lefkada'},
+  {ll:[38.535,20.580],col:'#a855f7',em:'🌿',t:'Serenity Boutique Suites',d:'★★★★ Bijoux romantico tra gli ulivi di Athani. Solo adulti, vista Ionio mozzafiato.',q:'Serenity Boutique Suites Athani Lefkada'},
+  {ll:[38.676,20.722],col:'#a855f7',em:'🌟',t:'Porto Galini Resort & Spa',d:'★★★★★ Spiaggia privata, spa, 2 piscine. Il resort più completo di Lefkada.',q:'Porto Galini Seaside Resort Nikiana Lefkada'},
+  {ll:[38.727,20.633],col:'#a855f7',em:'💫',t:'Katouna Suites Luxury',d:'★★★★★ Infinity pool sul Mar Ionio. 10 suite, solo adulti, colazione à la carte.',q:'Katouna Suites Luxury Boutique Lefkada'},
+  // Aeroporto
+  {ll:[38.926,20.765],col:'#ef4444',em:'✈️',t:'Aeroporto Preveza Aktion (PVK)',d:'L\'aeroporto di riferimento per Lefkada. Desk autonoleggio nel terminal arrivi.',q:'Preveza Aktion Airport Greece PVK'},
+];
+
+pts.forEach(p=>{
+  const m=L.marker(p.ll,{icon:mk(p.col,p.em)}).addTo(map);
+  m.bindPopup(`<div style="font-family:Nunito,sans-serif;min-width:190px;max-width:240px"><strong style="font-size:13px;color:#0A3D62;display:block;margin-bottom:4px">${p.t}</strong><span style="font-size:12px;color:#64748b;line-height:1.5;display:block;margin-bottom:8px">${p.d}</span><a href="${gm(p.q)}" target="_blank" style="font-size:11px;font-weight:800;color:#0ea5e9;text-decoration:none;background:#f0f9ff;padding:4px 10px;border-radius:10px;border:1px solid #bae6fd;display:inline-block">📍 Apri Google Maps →</a></div>`);
+});
+</script>
+</body>
+</html>
